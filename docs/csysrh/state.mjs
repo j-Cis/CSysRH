@@ -4,6 +4,7 @@ import { getDefaultCycle } from './data/axis-names.mjs';
 import { getDefaultDiagonal } from './data/diagonal-names.mjs';
 import { getDefaultEdge } from './data/edge-names.mjs';
 import { getDefaultHalf } from './data/half-names.mjs';
+import { PLANES } from './data/planes.mjs';
 
 // Wszystkie interaktywne bryły: lista obiektów metadanych
 export const allPieces = [];
@@ -31,7 +32,7 @@ export const state = {
   showSharedFaceAxes: false,
   showOuterFaceAxes: false,
   showSharedEdgeAxes: false,
-  showPlanes: [false, false, false, false, false, false, false], // płaszczyzny ⊥ x, y, z, t, u, v, w
+  showPlanes: PLANES.map(() => false), // płaszczyzny, w kolejności z data/planes.mjs
   showCenters: true,
   showNormals: false,
   wireframe: false,

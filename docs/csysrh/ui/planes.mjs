@@ -1,4 +1,4 @@
-// Sterowanie, panel Płaszczyzny: 7 pól do włączania.
+// Sterowanie, panel Płaszczyzny: 25 pól do włączania.
 
 import { PLANES } from '../data/planes.mjs';
 import { updatePlanes } from '../scene/planes.mjs';
@@ -11,13 +11,20 @@ export function setupPlanes() {
       updatePlanes();
     });
   });
+
+  // Osie dwuliterowe nie mają serca, tylko kolorowy kwadracik
+  document.querySelectorAll('[data-plane-swatch]').forEach((el) => {
+    const { color } = PLANES[Number(el.dataset.planeSwatch)];
+    el.style.backgroundColor = `#${color.toString(16).padStart(6, '0')}`;
+  });
+
   updatePlaneNames();
 }
 
-/** Podpisy pól biorą litery z panelu Nazwy osi. Serce należy do osi, więc się nie zmienia. */
+/** Podpisy pól biorą litery z panelu Nazwy osi. Kolor należy do osi, więc się nie zmienia. */
 export function updatePlaneNames() {
   document.querySelectorAll('[data-plane-name]').forEach((el) => {
-    const { heart, getLetter } = PLANES[Number(el.dataset.planeName)];
+    const { heart = '', getLetter } = PLANES[Number(el.dataset.planeName)];
     el.textContent = `${heart}⊥${getLetter(state)}`;
   });
 }
