@@ -31,7 +31,7 @@ export function createTextSprite(text, color = '#38bdf8', bgColor = 'rgba(15,23,
   ctx.fillStyle = color;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(text, 128, 49);
+  ctx.fillText(text, 128, 49, 200); // dłuższa nazwa zwęża się do ramki
 
   const texture = new THREE.CanvasTexture(canvas);
   const mat = new THREE.SpriteMaterial({ map: texture, transparent: true, depthTest: false });

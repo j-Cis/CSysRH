@@ -3,9 +3,11 @@
 import { buildAllPiecesFromMainTS } from './csysrh/pieces/index.mjs';
 import { animate } from './csysrh/scene/animate.mjs';
 import { applyStateToScene } from './csysrh/scene/apply-state.mjs';
+import { buildAxisNames } from './csysrh/scene/axis-names.mjs';
 import { buildCSysRHAxes } from './csysrh/scene/axes.mjs';
 import { buildSolidAxes } from './csysrh/scene/solid-axes.mjs';
 import { createStage, onWindowResize, renderer } from './csysrh/scene/stage.mjs';
+import { setupAxisNames } from './csysrh/ui/axis-names.mjs';
 import { setupCameraReset } from './csysrh/ui/camera-reset.mjs';
 import { setupCopyButton } from './csysrh/ui/copy.mjs';
 import { populateInspectorDropdown } from './csysrh/ui/inspector.mjs';
@@ -23,6 +25,7 @@ window.onload = function () {
   buildCSysRHAxes();
   buildAllPiecesFromMainTS();
   buildSolidAxes();
+  buildAxisNames();
   populateInspectorDropdown();
 
   applyStateToScene();
@@ -35,6 +38,7 @@ window.onload = function () {
   // Panele i kontrolki
   setupSliders();
   setupPlacement();
+  setupAxisNames();
   setupToggles();
   setupPresets();
   setupCameraReset();

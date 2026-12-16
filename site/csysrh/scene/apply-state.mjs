@@ -2,6 +2,7 @@
 
 import { allPieces, state } from '../state.mjs';
 import { updateNumericReadouts } from '../ui/readouts.mjs';
+import { updateAxisNames } from './axis-names.mjs';
 import { updateHighlightMarkers } from './highlight.mjs';
 import { updateSolidAxes } from './solid-axes.mjs';
 import { axesGroup, modelRoot } from './stage.mjs';
@@ -21,6 +22,7 @@ export function applyStateToScene() {
   axesGroup.visible = state.showAxes;
 
   updateSolidAxes();
+  updateAxisNames();
 
   allPieces.forEach((p) => {
     // Widoczność grup

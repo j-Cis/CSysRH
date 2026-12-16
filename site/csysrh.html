@@ -54,6 +54,9 @@
       <button id="btn-toggle-right" class="lg:hidden px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">
         Inspektor
       </button>
+      <button id="btn-toggle-names" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition" title="Przełącz prawy panel: Nazwy osi albo Inspektor">
+        Nazwy osi
+      </button>
       <button id="btn-reset-cam" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-300 transition flex items-center gap-1.5" title="Resetuj widok kamery">
         <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -276,7 +279,7 @@
             </label>
             <label class="flex items-center justify-between py-1 px-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
               <span class="text-slate-300">Osie ścian sześcianu (3)<br /><span class="text-slate-400">ściany: <span class="text-slate-200">hex</span></span></span>
-              <input id="chk-cube-axes" type="checkbox" class="w-4 h-4 shrink-0 accent-sky-400 rounded" />
+              <input id="chk-cube-axes" type="checkbox" checked class="w-4 h-4 shrink-0 accent-sky-400 rounded" />
             </label>
             <label class="flex items-center justify-between py-1 px-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
               <span class="text-slate-300">Przekątne sześcianu (4)<br /><span class="text-slate-400">środki: <span class="text-cyan-300">tet</span> · ściany: <span class="text-amber-300">oct</span>, <span class="text-cyan-300">tet</span></span></span>
@@ -438,6 +441,61 @@
           </div>
         </div>
 
+      </div>
+    </aside>
+
+    <!-- PANEL NAZW OSI: pokazuje się zamiast inspektora, kolejne kolekcje nazw to kolejne zwijane sekcje -->
+    <aside id="panel-names" class="hidden w-96 max-w-[92vw] shrink-0 bg-slate-950/95 lg:bg-slate-950/85 backdrop-blur-md border-l border-slate-800/90 z-20 absolute lg:static inset-y-0 right-0">
+      <div class="h-full flex flex-col">
+        <div class="p-3.5 border-b border-slate-800/90 flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Nazwy osi</span>
+          <button id="btn-reset-names" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-800 text-slate-300 border border-slate-700/80 transition">Reset</button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-3.5 space-y-4">
+
+          <!-- Kolekcja 1: cykliczność -->
+          <details open class="panel-section bg-slate-900/75 border border-slate-800/90 rounded-xl p-3 space-y-2.5">
+            <summary class="text-xs font-semibold uppercase tracking-wider text-slate-400"><span>Cykliczność</span></summary>
+            <div class="text-xs text-slate-400">3 osie przez środki ścian <span class="text-slate-200">hex</span></div>
+
+            <div class="space-y-1">
+              <div class="text-xs text-slate-300">Pula liter</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <input data-cycle-letter="0" aria-label="Litera 1" type="text" value="X" autocomplete="off" spellcheck="false" class="min-w-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-1.5 text-center text-sm font-mono-code text-slate-200" />
+                <input data-cycle-letter="1" aria-label="Litera 2" type="text" value="Y" autocomplete="off" spellcheck="false" class="min-w-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-1.5 text-center text-sm font-mono-code text-slate-200" />
+                <input data-cycle-letter="2" aria-label="Litera 3" type="text" value="Z" autocomplete="off" spellcheck="false" class="min-w-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-1.5 text-center text-sm font-mono-code text-slate-200" />
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="text-xs text-slate-300">Oś początkowa (tu trafia pierwsza litera)</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button data-cycle-start="0" class="px-2 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">oś X</button>
+                <button data-cycle-start="1" class="px-2 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">oś Y</button>
+                <button data-cycle-start="2" class="px-2 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">oś Z</button>
+              </div>
+            </div>
+
+            <button id="btn-cycle-polarity" class="w-full px-2 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">Zamień bieguny + / −</button>
+
+            <div class="grid grid-cols-3 gap-1.5 text-center text-xs">
+              <div class="bg-slate-950/80 border border-slate-800 rounded-md py-1">
+                <div class="text-slate-500">oś X</div>
+                <div data-cycle-result="0" class="font-mono-code text-slate-200">X</div>
+              </div>
+              <div class="bg-slate-950/80 border border-slate-800 rounded-md py-1">
+                <div class="text-slate-500">oś Y</div>
+                <div data-cycle-result="1" class="font-mono-code text-slate-200">Y</div>
+              </div>
+              <div class="bg-slate-950/80 border border-slate-800 rounded-md py-1">
+                <div class="text-slate-500">oś Z</div>
+                <div data-cycle-result="2" class="font-mono-code text-slate-200">Z</div>
+              </div>
+            </div>
+          </details>
+
+        </div>
       </div>
     </aside>
 

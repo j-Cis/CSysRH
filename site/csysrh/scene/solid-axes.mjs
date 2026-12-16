@@ -7,7 +7,7 @@ import { findEdgeAxes } from './edge-axes.mjs';
 import { findFaceAxes } from './face-axes.mjs';
 import { modelRoot } from './stage.mjs';
 
-const AXIS_LEN = 1.05;  // w jednostkach λ (wystaje poza narożniki kostki)
+export const AXIS_LEN = 1.05;  // w jednostkach λ (wystaje poza narożniki kostki)
 const DASHES = 36;      // na ile odcinków dzieli się linia wielokolorowa
 
 // Kolor linii mówi, do jakich brył należy oś
