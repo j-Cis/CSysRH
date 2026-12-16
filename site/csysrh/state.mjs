@@ -1,0 +1,25 @@
+// Stan strony: λ, rozsunięcie, widoczność, wybrana bryła.
+
+// Wszystkie interaktywne bryły: lista obiektów metadanych
+export const allPieces = [];
+export const pickableMeshes = [];
+
+// Stan aplikacji
+export const state = {
+  lambda: 2.0,
+  explode: 0.0, // 0.0 .. 2.5
+  opacity: 0.88,
+  showHex: true,
+  showOct: true,
+  showTet: true,
+  showRes: true,
+  showAxes: true,
+  showCenters: true,
+  showNormals: false,
+  wireframe: false,
+  isolateSelected: false,
+  selectedId: 'oct[0]',
+  hoveredId: null,
+  animatingExplode: false,
+  explodeTarget: 0.0
+};
