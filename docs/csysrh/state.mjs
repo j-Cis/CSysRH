@@ -27,6 +27,7 @@ export const state = {
   showSharedFaceAxes: false,
   showOuterFaceAxes: false,
   showSharedEdgeAxes: false,
+  showPlanes: [false, false, false, false, false, false, false], // płaszczyzny ⊥ x, y, z, t, u, v, w
   showCenters: true,
   showNormals: false,
   wireframe: false,

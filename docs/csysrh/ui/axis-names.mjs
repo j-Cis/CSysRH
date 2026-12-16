@@ -3,6 +3,7 @@
 import { getCycleLetter, getDefaultCycle } from '../data/axis-names.mjs';
 import { updateAxisNames } from '../scene/axis-names.mjs';
 import { state } from '../state.mjs';
+import { updatePlaneNames } from './planes.mjs';
 
 export function setupAxisNames() {
   const letterInputs = [...document.querySelectorAll('[data-cycle-letter]')];
@@ -16,6 +17,7 @@ export function setupAxisNames() {
     polarityButton.classList.toggle('!bg-sky-600', polarity < 0);
     results.forEach((el, axis) => { el.textContent = getCycleLetter(axis, state.cycle) || '—'; });
     updateAxisNames();
+    updatePlaneNames();
   };
 
   letterInputs.forEach((input, i) => {

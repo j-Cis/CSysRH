@@ -8,6 +8,7 @@ import { setupCameraGestures } from './csysrh/scene/camera-gestures.mjs';
 import { resetView } from './csysrh/scene/camera-view.mjs';
 import { buildCSysRHAxes } from './csysrh/scene/axes.mjs';
 import { buildSolidAxes } from './csysrh/scene/solid-axes.mjs';
+import { buildPlanes } from './csysrh/scene/planes.mjs';
 import { createStage, onWindowResize, renderer } from './csysrh/scene/stage.mjs';
 import { setupAxisNames } from './csysrh/ui/axis-names.mjs';
 import { setupCameraBar } from './csysrh/ui/camera-bar.mjs';
@@ -17,6 +18,7 @@ import { setupDiagonalNames } from './csysrh/ui/diagonal-names.mjs';
 import { populateInspectorDropdown } from './csysrh/ui/inspector.mjs';
 import { setupPanels } from './csysrh/ui/panels.mjs';
 import { setupPlacement } from './csysrh/ui/placement.mjs';
+import { setupPlanes } from './csysrh/ui/planes.mjs';
 import { setupPointerInteractions } from './csysrh/ui/pointer.mjs';
 import { setupPresets } from './csysrh/ui/presets.mjs';
 import { selectPiece } from './csysrh/ui/select.mjs';
@@ -31,6 +33,7 @@ window.onload = function () {
   buildAllPiecesFromMainTS();
   buildSolidAxes();
   buildAxisNames();
+  buildPlanes();
   populateInspectorDropdown();
 
   applyStateToScene();
@@ -47,6 +50,7 @@ window.onload = function () {
   setupAxisNames();
   setupDiagonalNames();
   setupToggles();
+  setupPlanes();
   setupPresets();
   setupCameraBar();
   setupCameraReset();
