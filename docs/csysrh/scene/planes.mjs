@@ -2,6 +2,7 @@
 
 import { PLANES } from '../data/planes.mjs';
 import { state } from '../state.mjs';
+import { buildPlaneCuts, updatePlaneCuts } from './plane-cuts.mjs';
 import { modelRoot } from './stage.mjs';
 
 const RADIUS = 0.95;  // w jednostkach λ (wystaje poza kostkę)
@@ -29,6 +30,8 @@ export function buildPlanes() {
     modelRoot.add(disc);
     return disc;
   });
+
+  buildPlaneCuts();
 }
 
 export function updatePlanes() {
@@ -36,4 +39,6 @@ export function updatePlanes() {
     disc.visible = state.showPlanes[i];
     disc.scale.setScalar(1 + state.explode);
   });
+
+  updatePlaneCuts();
 }

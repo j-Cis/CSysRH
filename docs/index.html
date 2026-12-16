@@ -158,11 +158,15 @@
         </details>
 
         <!-- Położenie środka i obrót kostki -->
-        <details open
+        <details
           class="panel-section bg-slate-900/75 border border-slate-800/90 rounded-xl p-3 space-y-2.5">
-          <summary
-            class="text-xs font-semibold uppercase tracking-wider text-slate-400">
-            <span>Położenie i obrót</span></summary>
+          <summary class="flex items-center justify-between">
+            <span
+              class="text-xs font-semibold uppercase tracking-wider text-slate-400">Położenie i obrót</span>
+            <button id="btn-lock-placement"
+              class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">🔒</button>
+          </summary>
+          <fieldset id="placement-fields" disabled class="min-w-0 space-y-2.5">
           <div class="space-y-1.5">
             <div class="text-xs text-slate-300">Środek kostki</div>
             <label data-place="center" data-axis="0"
@@ -231,6 +235,7 @@
             <p class="text-[11px] text-slate-500">Kolejność: aX, potem aY, potem
               aZ</p>
           </div>
+          </fieldset>
         </details>
 
         <!-- Presety widoku -->

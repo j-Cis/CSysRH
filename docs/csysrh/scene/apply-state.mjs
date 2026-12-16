@@ -24,7 +24,6 @@ export function applyStateToScene() {
 
   updateSolidAxes();
   updateAxisNames();
-  updatePlanes();
 
   allPieces.forEach((p) => {
     // Widoczność grup
@@ -78,6 +77,7 @@ export function applyStateToScene() {
     }
   });
 
+  updatePlanes(); // po ustawieniu, które bryły widać
   updateHighlightMarkers();
   updateNumericReadouts();
 }
