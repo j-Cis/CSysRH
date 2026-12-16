@@ -15,6 +15,7 @@ import { setupCameraBar } from './csysrh/ui/camera-bar.mjs';
 import { setupCameraReset } from './csysrh/ui/camera-reset.mjs';
 import { setupCopyButton } from './csysrh/ui/copy.mjs';
 import { setupDiagonalNames } from './csysrh/ui/diagonal-names.mjs';
+import { setupEdgeNames } from './csysrh/ui/edge-names.mjs';
 import { populateInspectorDropdown } from './csysrh/ui/inspector.mjs';
 import { setupPanels } from './csysrh/ui/panels.mjs';
 import { setupPlacement } from './csysrh/ui/placement.mjs';
@@ -49,6 +50,7 @@ window.onload = function () {
   setupPlacement();
   setupAxisNames();
   setupDiagonalNames();
+  setupEdgeNames();
   setupToggles();
   setupPlanes();
   setupPresets();

@@ -2,6 +2,7 @@
 
 import { CYCLE_AXES, getCycleName } from '../data/axis-names.mjs';
 import { DIAGONAL_AXES, getDiagonalName } from '../data/diagonal-names.mjs';
+import { EDGE_NAME_AXES, getEdgeName } from '../data/edge-names.mjs';
 import { state } from '../state.mjs';
 import { createTextSprite } from './label.mjs';
 import { AXIS_LEN } from './solid-axes.mjs';
@@ -13,7 +14,8 @@ const GAP = 0.27; // odstęp za końcem osi, żeby nie zasłaniać podpisów uk�
 // Podpisy widać razem z osiami swojej kolekcji
 const COLLECTIONS = [
   { axes: CYCLE_AXES, getName: (halfAxis) => getCycleName(halfAxis, state.cycle), show: 'showCubeAxes' },
-  { axes: DIAGONAL_AXES, getName: (halfAxis) => getDiagonalName(halfAxis, state.diagonal), show: 'showDiagonalAxes' }
+  { axes: DIAGONAL_AXES, getName: (halfAxis) => getDiagonalName(halfAxis, state.diagonal), show: 'showDiagonalAxes' },
+  { axes: EDGE_NAME_AXES, getName: (halfAxis) => getEdgeName(halfAxis, state.edge), show: 'showEdgeAxes' }
 ];
 
 let labels = [];  // { sprite, dir, readName, show, shownName }
