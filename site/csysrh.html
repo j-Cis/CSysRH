@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CSysRH — Rozkład Sześcianu o boku λ (hex / oct / tet / res)</title>
+  <title>CSysRH — Rozkład Sześcianu o boku λ (hex / oct / tet / ocq)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Czcionka Inter oraz JetBrains Mono do terminala main.ts -->
@@ -39,7 +39,7 @@
       <span class="text-slate-500">+</span>
       <span class="text-cyan-400 font-semibold" title="tet: 8 × λ³/24">8/24</span>
       <span class="text-slate-500">+</span>
-      <span class="text-indigo-400 font-semibold" title="res: 12 × λ³/24">12/24</span>
+      <span class="text-indigo-400 font-semibold" title="ocq: 12 × λ³/24">12/24</span>
       <span class="text-slate-500">=</span>
       <span class="text-emerald-400 font-semibold">24/24 λ³</span>
       <span class="text-slate-600">|</span>
@@ -71,13 +71,13 @@
       <div class="flex-1 overflow-y-auto p-3.5 space-y-4">
 
         <!-- Parametry główne: Rozsunięcie & Lambda -->
-        <section class="bg-slate-900/75 border border-slate-800/90 rounded-xl p-3 space-y-3.5">
-          <div class="flex items-center justify-between">
+        <details open class="panel-section bg-slate-900/75 border border-slate-800/90 rounded-xl p-3 space-y-3.5">
+          <summary class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Parametry modelu</span>
             <button id="btn-animate-explode" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/30 transition flex items-center gap-1">
               <span id="explode-btn-label">Rozsuń</span>
             </button>
-          </div>
+          </summary>
 
           <!-- Suwak Explode -->
           <div class="space-y-1">
@@ -111,14 +111,14 @@
               </div>
             </div>
           </div>
-        </section>
+        </details>
 
         <!-- Presety widoku -->
-        <section class="bg-slate-900/75 border border-slate-800/90 rounded-xl p-3 space-y-2">
-          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Presety widoku</div>
+        <details open class="panel-section bg-slate-900/75 border border-slate-800/90 rounded-xl p-3 space-y-2">
+          <summary class="text-xs font-semibold uppercase tracking-wider text-slate-400"><span>Presety widoku</span></summary>
           <div class="grid grid-cols-1 gap-1.5">
             <button data-preset="full" class="preset-btn text-left px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-800 border border-slate-700/80 text-slate-200 transition flex items-center justify-between">
-              <span>Pełny sześcian (oct + tet + res)</span>
+              <span>Pełny sześcian (oct + tet + ocq)</span>
               <span class="font-mono-code text-[11px] text-emerald-400">24/24</span>
             </button>
             <button data-preset="stella" class="preset-btn text-left px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition flex items-center justify-between">
@@ -129,8 +129,8 @@
               <span>Tylko ośmiościan centralny (oct)</span>
               <span class="font-mono-code text-[11px] text-amber-400">4/24</span>
             </button>
-            <button data-preset="res" class="preset-btn text-left px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition flex items-center justify-between">
-              <span>Dopełnienie krawędziowe (12 × res)</span>
+            <button data-preset="ocq" class="preset-btn text-left px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition flex items-center justify-between">
+              <span>Dopełnienie krawędziowe (12 × ocq)</span>
               <span class="font-mono-code text-[11px] text-indigo-400">12/24</span>
             </button>
             <button data-preset="exploded" class="preset-btn text-left px-2.5 py-1.5 rounded-lg text-xs font-medium bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-300 transition flex items-center justify-between">
@@ -138,14 +138,14 @@
               <span class="font-mono-code text-[11px] text-sky-400">3D</span>
             </button>
           </div>
-        </section>
+        </details>
 
         <!-- Grupy brył z main.ts -->
-        <section class="bg-slate-900/75 border border-slate-800/90 rounded-xl p-3 space-y-2.5">
-          <div class="flex items-center justify-between">
+        <details open class="panel-section bg-slate-900/75 border border-slate-800/90 rounded-xl p-3 space-y-2.5">
+          <summary class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Grupy brył (main.ts)</span>
             <span class="text-[11px] font-mono-code text-slate-500">Widoczność</span>
-          </div>
+          </summary>
 
           <!-- hex -->
           <label class="flex items-center justify-between p-2 rounded-lg bg-slate-950/70 border border-slate-800/80 cursor-pointer hover:border-slate-700 transition">
@@ -183,19 +183,19 @@
             <input id="chk-tet" type="checkbox" checked class="w-4 h-4 accent-cyan-400 rounded cursor-pointer" />
           </label>
 
-          <!-- res -->
+          <!-- ocq -->
           <label class="flex items-center justify-between p-2 rounded-lg bg-slate-950/70 border border-indigo-500/30 cursor-pointer hover:border-indigo-400/60 transition">
             <div class="flex items-center gap-2.5">
               <span class="w-3 h-3 rounded-sm bg-indigo-400 inline-block shadow-[0_0_8px_rgba(129,140,248,0.6)]"></span>
               <div>
-                <div class="text-xs font-semibold font-mono-code text-indigo-300">res <span class="text-slate-400 font-normal">(12 szt.)</span></div>
+                <div class="text-xs font-semibold font-mono-code text-indigo-300">ocq <span class="text-slate-400 font-normal">(12 szt.)</span></div>
                 <div class="text-[11px] text-slate-400 font-mono-code">12 × λ³/24 = λ³/2 • 2×λ²/4 + 2×√3λ²/8</div>
               </div>
             </div>
-            <input id="chk-res" type="checkbox" checked class="w-4 h-4 accent-indigo-400 rounded cursor-pointer" />
+            <input id="chk-ocq" type="checkbox" checked class="w-4 h-4 accent-indigo-400 rounded cursor-pointer" />
           </label>
 
-          <!-- Legenda ścianek res -->
+          <!-- Legenda ścianek ocq -->
           <div class="px-2 py-1.5 rounded-lg bg-slate-950/60 border border-slate-800/70 text-[11px] text-slate-400 flex items-center justify-between">
             <span class="flex items-center gap-1.5">
               <span class="w-2.5 h-2.5 rounded-sm bg-indigo-400 inline-block"></span>
@@ -206,11 +206,11 @@
               wewn. <code class="text-slate-300">√3·λ²/8</code>
             </span>
           </div>
-        </section>
+        </details>
 
         <!-- Opcje pomocnicze CSysRH -->
-        <section class="bg-slate-900/75 border border-slate-800/90 rounded-xl p-3 space-y-2.5">
-          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Pomocnicze i Cieniowanie (CSysRH)</div>
+        <details open class="panel-section bg-slate-900/75 border border-slate-800/90 rounded-xl p-3 space-y-2.5">
+          <summary class="text-xs font-semibold uppercase tracking-wider text-slate-400"><span>Pomocnicze i Cieniowanie (CSysRH)</span></summary>
 
           <!-- Suwak krycia ścian -->
           <div class="space-y-1">
@@ -227,6 +227,30 @@
               <input id="chk-axes" type="checkbox" checked class="w-4 h-4 accent-sky-400 rounded" />
             </label>
             <label class="flex items-center justify-between py-1 px-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
+              <span class="text-slate-300">Osie ścian sześcianu (3)<br /><span class="text-slate-400">ściany: <span class="text-slate-200">hex</span></span></span>
+              <input id="chk-cube-axes" type="checkbox" class="w-4 h-4 shrink-0 accent-sky-400 rounded" />
+            </label>
+            <label class="flex items-center justify-between py-1 px-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
+              <span class="text-slate-300">Przekątne sześcianu (4)<br /><span class="text-slate-400">środki: <span class="text-cyan-300">tet</span> · ściany: <span class="text-amber-300">oct</span>, <span class="text-cyan-300">tet</span></span></span>
+              <input id="chk-diagonal-axes" type="checkbox" class="w-4 h-4 shrink-0 accent-sky-400 rounded" />
+            </label>
+            <label class="flex items-center justify-between py-1 px-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
+              <span class="text-slate-300">Osie krawędzi sześcianu (6)<br /><span class="text-slate-400">środki: <span class="text-indigo-300">ocq</span> · krawędzie: <span class="text-slate-200">hex</span>, <span class="text-amber-300">oct</span>, <span class="text-cyan-300">tet</span>, <span class="text-indigo-300">ocq</span></span></span>
+              <input id="chk-edge-axes" type="checkbox" class="w-4 h-4 shrink-0 accent-sky-400 rounded" />
+            </label>
+            <label class="flex items-center justify-between py-1 px-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
+              <span class="text-slate-300">Osie wspólnych ścian tet i ocq (12)<br /><span class="text-slate-400">ściany: <span class="text-cyan-300">tet</span>, <span class="text-indigo-300">ocq</span></span></span>
+              <input id="chk-shared-face-axes" type="checkbox" class="w-4 h-4 shrink-0 accent-sky-400 rounded" />
+            </label>
+            <label class="flex items-center justify-between py-1 px-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
+              <span class="text-slate-300">Osie zewnętrznych ścian ocq (12)<br /><span class="text-slate-400">ściany: <span class="text-indigo-300">ocq</span></span></span>
+              <input id="chk-outer-face-axes" type="checkbox" class="w-4 h-4 shrink-0 accent-sky-400 rounded" />
+            </label>
+            <label class="flex items-center justify-between py-1 px-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
+              <span class="text-slate-300">Osie wspólnych krawędzi tet i ocq (12)<br /><span class="text-slate-400">krawędzie: <span class="text-cyan-300">tet</span>, <span class="text-indigo-300">ocq</span></span></span>
+              <input id="chk-shared-edge-axes" type="checkbox" class="w-4 h-4 shrink-0 accent-sky-400 rounded" />
+            </label>
+            <label class="flex items-center justify-between py-1 px-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
               <span class="text-slate-300">Środki ciężkości (<code class="font-mono-code text-amber-300">CENTERS</code>)</span>
               <input id="chk-centers" type="checkbox" checked class="w-4 h-4 accent-sky-400 rounded" />
             </label>
@@ -239,7 +263,7 @@
               <input id="chk-wireframe" type="checkbox" class="w-4 h-4 accent-sky-400 rounded" />
             </label>
           </div>
-        </section>
+        </details>
 
       </div>
     </aside>
@@ -276,7 +300,7 @@
         <!-- Lista wyboru bryły -->
         <div class="flex items-center gap-2">
           <select id="select-piece" class="w-full bg-slate-900 border border-slate-700/90 rounded-lg px-2.5 py-1.5 text-xs font-mono-code text-slate-100 focus:outline-none focus:border-sky-400">
-            <!-- Wypełniane dynamicznie przez JS: hex[0], oct[0], tet[0..7], res[0..11] -->
+            <!-- Wypełniane dynamicznie przez JS: hex[0], oct[0], tet[0..7], ocq[0..11] -->
           </select>
           <label class="shrink-0 flex items-center gap-1.5 text-xs text-slate-300 bg-slate-900 border border-slate-800 px-2.5 py-1.5 rounded-lg cursor-pointer" title="Izoluj wybraną bryłę (przygaś pozostałe)">
             <input id="chk-isolate" type="checkbox" class="w-3.5 h-3.5 accent-sky-400 rounded" />
@@ -343,7 +367,7 @@
           <div class="w-full h-2.5 rounded-full overflow-hidden flex bg-slate-950 border border-slate-800">
             <div class="bg-amber-400 h-full" style="width: 16.6667%" title="oct: 4/24"></div>
             <div class="bg-cyan-400 h-full" style="width: 33.3333%" title="8×tet: 8/24"></div>
-            <div class="bg-indigo-400 h-full" style="width: 50.0000%" title="12×res: 12/24"></div>
+            <div class="bg-indigo-400 h-full" style="width: 50.0000%" title="12×ocq: 12/24"></div>
           </div>
 
           <div class="space-y-1 text-[11px] font-mono-code pt-1">
@@ -356,8 +380,8 @@
               <span id="bal-tet">λ³/3 = 2.6667</span>
             </div>
             <div class="flex justify-between text-indigo-300">
-              <span>12 × V_res (12/24):</span>
-              <span id="bal-res">λ³/2 = 4.0000</span>
+              <span>12 × V_ocq (12/24):</span>
+              <span id="bal-ocq">λ³/2 = 4.0000</span>
             </div>
             <div class="flex justify-between text-emerald-300 border-t border-slate-800 pt-1 font-semibold">
               <span>V_hex (24/24):</span>

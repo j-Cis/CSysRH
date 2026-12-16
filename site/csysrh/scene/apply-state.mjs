@@ -3,6 +3,7 @@
 import { allPieces, state } from '../state.mjs';
 import { updateNumericReadouts } from '../ui/readouts.mjs';
 import { updateHighlightMarkers } from './highlight.mjs';
+import { updateSolidAxes } from './solid-axes.mjs';
 import { axesGroup, modelRoot } from './stage.mjs';
 
 export function applyStateToScene() {
@@ -11,13 +12,15 @@ export function applyStateToScene() {
 
   axesGroup.visible = state.showAxes;
 
+  updateSolidAxes();
+
   allPieces.forEach((p) => {
     // Widoczność grup
     let groupVis = true;
     if (p.group === 'hex') groupVis = state.showHex;
     if (p.group === 'oct') groupVis = state.showOct;
     if (p.group === 'tet') groupVis = state.showTet;
-    if (p.group === 'res') groupVis = state.showRes;
+    if (p.group === 'ocq') groupVis = state.showOcq;
 
     p.holder.visible = groupVis;
 

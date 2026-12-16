@@ -16,8 +16,14 @@ export function setupToggles() {
   bindCheck('chk-hex', 'showHex');
   bindCheck('chk-oct', 'showOct');
   bindCheck('chk-tet', 'showTet');
-  bindCheck('chk-res', 'showRes');
+  bindCheck('chk-ocq', 'showOcq');
   bindCheck('chk-axes', 'showAxes');
+  bindCheck('chk-cube-axes', 'showCubeAxes');
+  bindCheck('chk-diagonal-axes', 'showDiagonalAxes');
+  bindCheck('chk-edge-axes', 'showEdgeAxes');
+  bindCheck('chk-shared-face-axes', 'showSharedFaceAxes');
+  bindCheck('chk-outer-face-axes', 'showOuterFaceAxes');
+  bindCheck('chk-shared-edge-axes', 'showSharedEdgeAxes');
   bindCheck('chk-centers', 'showCenters');
   bindCheck('chk-normals', 'showNormals');
   bindCheck('chk-wireframe', 'showWireframe');
@@ -42,7 +48,7 @@ export function setupToggles() {
     state.showHex = true;
     state.showOct = true;
     state.showTet = true;
-    state.showRes = true;
+    state.showOcq = true;
     syncCheckboxes();
     applyStateToScene();
   });
@@ -52,5 +58,5 @@ export function syncCheckboxes() {
   document.getElementById('chk-hex').checked = state.showHex;
   document.getElementById('chk-oct').checked = state.showOct;
   document.getElementById('chk-tet').checked = state.showTet;
-  document.getElementById('chk-res').checked = state.showRes;
+  document.getElementById('chk-ocq').checked = state.showOcq;
 }

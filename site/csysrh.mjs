@@ -4,6 +4,7 @@ import { buildAllPiecesFromMainTS } from './csysrh/pieces/index.mjs';
 import { animate } from './csysrh/scene/animate.mjs';
 import { applyStateToScene } from './csysrh/scene/apply-state.mjs';
 import { buildCSysRHAxes } from './csysrh/scene/axes.mjs';
+import { buildSolidAxes } from './csysrh/scene/solid-axes.mjs';
 import { createStage, onWindowResize, renderer } from './csysrh/scene/stage.mjs';
 import { setupCameraReset } from './csysrh/ui/camera-reset.mjs';
 import { setupCopyButton } from './csysrh/ui/copy.mjs';
@@ -20,6 +21,7 @@ window.onload = function () {
   createStage();
   buildCSysRHAxes();
   buildAllPiecesFromMainTS();
+  buildSolidAxes();
   populateInspectorDropdown();
 
   applyStateToScene();
