@@ -13,16 +13,14 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet">
-  <!-- Three.js r128 + OrbitControls -->
+  <!-- Three.js r128 -->
   <script
     src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script
-    src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 
   <link rel="stylesheet" href="csysrh.css">
 </head>
 
-<body class="w-screen h-screen flex flex-col bg-[#090d16] text-slate-200">
+<body class="w-screen h-screen flex flex-col bg-[#090d16] text-slate-200" style="height: 100dvh">
 
   <!-- Górny pasek nagłówkowy CAD -->
   <header
@@ -745,6 +743,60 @@
     </aside>
 
   </div>
+
+  <!-- PASEK KAMERY: na całą szerokość, chowany -->
+  <footer class="shrink-0 border-t border-slate-800/90 bg-slate-950/95 px-3 py-1.5 space-y-1.5 z-20">
+    <div class="flex items-center gap-1.5">
+      <button id="btn-toggle-camera" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition" title="Pokaż albo schowaj suwaki kamery">▾ Kamera</button>
+      <button id="btn-lock-rotate" class="ml-auto px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition" title="Blokuje obracanie palcem i myszą"><span>🔓</span> Obrót</button>
+      <button id="btn-lock-move" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition" title="Blokuje zoom i przesuwanie palcem i myszą"><span>🔓</span> Zoom i ruch</button>
+    </div>
+    <div id="camera-sliders" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-1">
+      <label data-camera="eye" class="flex items-center gap-2 text-[11px]">
+        <span class="w-24 shrink-0 text-slate-300">obrót ⬛o-eye</span>
+        <input type="range" min="-180" max="180" step="0.1" value="0" class="flex-1 min-w-0" />
+        <input type="number" min="-180" max="180" step="any" value="0" class="w-16 shrink-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-0.5 text-right font-mono-code text-slate-200" />
+        <span class="w-3 shrink-0 text-slate-500">°</span>
+      </label>
+      <label data-camera="ver" class="flex items-center gap-2 text-[11px]">
+        <span class="w-24 shrink-0 text-slate-300">obrót ⚫o-ver</span>
+        <input type="range" min="-180" max="180" step="0.1" value="0" class="flex-1 min-w-0" />
+        <input type="number" min="-180" max="180" step="any" value="0" class="w-16 shrink-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-0.5 text-right font-mono-code text-slate-200" />
+        <span class="w-3 shrink-0 text-slate-500">°</span>
+      </label>
+      <label data-camera="hor" class="flex items-center gap-2 text-[11px]">
+        <span class="w-24 shrink-0 text-slate-300">obrót ⚫o-hor</span>
+        <input type="range" min="-180" max="180" step="0.1" value="0" class="flex-1 min-w-0" />
+        <input type="number" min="-180" max="180" step="any" value="0" class="w-16 shrink-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-0.5 text-right font-mono-code text-slate-200" />
+        <span class="w-3 shrink-0 text-slate-500">°</span>
+      </label>
+      <label data-camera="zoom" class="flex items-center gap-2 text-[11px]">
+        <span class="w-24 shrink-0 text-slate-300">zoom ⬛o-eye</span>
+        <input type="range" min="-3" max="3" step="0.01" value="0" class="flex-1 min-w-0" />
+        <input type="number" min="12.5" max="800" step="any" value="100" class="w-16 shrink-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-0.5 text-right font-mono-code text-slate-200" />
+        <span class="w-3 shrink-0 text-slate-500">%</span>
+      </label>
+      <label data-camera="moveVer" class="flex items-center gap-2 text-[11px]">
+        <span class="w-24 shrink-0 text-slate-300">ruch ⚫o-ver</span>
+        <input type="range" min="-5" max="5" step="0.01" value="0" class="flex-1 min-w-0" />
+        <input type="number" min="-5" max="5" step="any" value="0" class="w-16 shrink-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-0.5 text-right font-mono-code text-slate-200" />
+        <span class="w-3 shrink-0 text-slate-500"></span>
+      </label>
+      <label data-camera="moveHor" class="flex items-center gap-2 text-[11px]">
+        <span class="w-24 shrink-0 text-slate-300">ruch ⚫o-hor</span>
+        <input type="range" min="-5" max="5" step="0.01" value="0" class="flex-1 min-w-0" />
+        <input type="number" min="-5" max="5" step="any" value="0" class="w-16 shrink-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-0.5 text-right font-mono-code text-slate-200" />
+        <span class="w-3 shrink-0 text-slate-500"></span>
+      </label>
+      <label data-camera="fov" class="flex items-center gap-2 text-[11px]">
+        <span class="w-24 shrink-0 text-slate-300">perspektywa</span>
+        <input type="range" min="1" max="100" step="0.1" value="42" class="flex-1 min-w-0" />
+        <input type="number" min="1" max="100" step="any" value="42" class="w-16 shrink-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-0.5 text-right font-mono-code text-slate-200" />
+        <span class="w-3 shrink-0 text-slate-500">°</span>
+      </label>
+    </div>
+  </footer>
+
   <script type="module" src="csysrh.mjs"></script>
 </body>
 

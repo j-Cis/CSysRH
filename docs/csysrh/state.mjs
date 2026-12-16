@@ -32,5 +32,7 @@ export const state = {
   selectedId: 'oct[0]',
   hoveredId: null,
   animatingExplode: false,
-  explodeTarget: 0.0
+  explodeTarget: 0.0,
+  lockRotate: false, // kłódka: palec nie obraca
+  lockMove: false    // kłódka: palec nie przybliża i nie przesuwa
 };

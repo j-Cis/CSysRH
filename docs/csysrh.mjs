@@ -4,10 +4,13 @@ import { buildAllPiecesFromMainTS } from './csysrh/pieces/index.mjs';
 import { animate } from './csysrh/scene/animate.mjs';
 import { applyStateToScene } from './csysrh/scene/apply-state.mjs';
 import { buildAxisNames } from './csysrh/scene/axis-names.mjs';
+import { setupCameraGestures } from './csysrh/scene/camera-gestures.mjs';
+import { resetView } from './csysrh/scene/camera-view.mjs';
 import { buildCSysRHAxes } from './csysrh/scene/axes.mjs';
 import { buildSolidAxes } from './csysrh/scene/solid-axes.mjs';
 import { createStage, onWindowResize, renderer } from './csysrh/scene/stage.mjs';
 import { setupAxisNames } from './csysrh/ui/axis-names.mjs';
+import { setupCameraBar } from './csysrh/ui/camera-bar.mjs';
 import { setupCameraReset } from './csysrh/ui/camera-reset.mjs';
 import { setupCopyButton } from './csysrh/ui/copy.mjs';
 import { populateInspectorDropdown } from './csysrh/ui/inspector.mjs';
@@ -22,6 +25,7 @@ import { setupToggles } from './csysrh/ui/toggles.mjs';
 window.onload = function () {
   // Scena i bryły
   createStage();
+  resetView();
   buildCSysRHAxes();
   buildAllPiecesFromMainTS();
   buildSolidAxes();
@@ -34,6 +38,7 @@ window.onload = function () {
   // Zdarzenia okna i myszy / dotyku
   window.addEventListener('resize', onWindowResize);
   setupPointerInteractions(renderer.domElement);
+  setupCameraGestures(renderer.domElement);
 
   // Panele i kontrolki
   setupSliders();
@@ -41,6 +46,7 @@ window.onload = function () {
   setupAxisNames();
   setupToggles();
   setupPresets();
+  setupCameraBar();
   setupCameraReset();
   setupCopyButton();
   setupPanels();

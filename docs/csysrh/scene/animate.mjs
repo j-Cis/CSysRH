@@ -1,8 +1,9 @@
 // Pętla animacji: rozsuwanie brył i rysowanie klatek.
 
 import { state } from '../state.mjs';
+import { updateCameraBar } from '../ui/camera-bar.mjs';
 import { applyStateToScene } from './apply-state.mjs';
-import { camera, controls, renderer, scene } from './stage.mjs';
+import { camera, renderer, scene } from './stage.mjs';
 
 export function animate() {
   requestAnimationFrame(animate);
@@ -23,6 +24,6 @@ export function animate() {
     applyStateToScene();
   }
 
-  controls.update();
+  updateCameraBar();
   renderer.render(scene, camera);
 }

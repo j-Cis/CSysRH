@@ -1,6 +1,6 @@
 // Scena 3D: kamera, światła, siatka, obracanie myszą.
 
-export let scene, camera, renderer, controls, raycaster, pointer;
+export let scene, camera, renderer, raycaster, pointer;
 export let modelRoot;       // skalowany przez aktualne λ, przesuwany i obracany
 export let axesGroup;       // osie CSysRH + znaczniki ±λ/2, stoją w miejscu
 export let highlightGroup;  // podświetlenie wybranych wierzchołków i środka ciężkości
@@ -15,18 +15,11 @@ export function createStage() {
 
   // Prawoskrętny układ współrzędnych Three.js (CSysRH: +X w prawo, +Y w górę, +Z do obserwatora)
   camera = new THREE.PerspectiveCamera(42, w / h, 0.05, 200);
-  camera.position.set(4.2, 3.3, 5.2);
 
   renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.setSize(w, h);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   container.appendChild(renderer.domElement);
-
-  controls = new THREE.OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true;
-  controls.dampingFactor = 0.07;
-  controls.minDistance = 1.0;
-  controls.maxDistance = 40.0;
 
   // Oświetlenie studyjne CAD wydobywające orientację ścian
   const ambient = new THREE.AmbientLight(0xdbeafe, 0.52);
