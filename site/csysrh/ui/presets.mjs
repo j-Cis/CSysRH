@@ -13,22 +13,22 @@ export function setupPresets() {
       document.getElementById('chk-isolate').checked = false;
 
       if (preset === 'full') {
-        state.showHex = true; state.showOct = true; state.showTet = true; state.showRes = true;
+        state.showHex = true; state.showOct = true; state.showTet = true; state.showOcq = true;
         state.explodeTarget = 0.0; state.animatingExplode = true;
       } else if (preset === 'stella') {
-        state.showHex = true; state.showOct = true; state.showTet = true; state.showRes = false;
+        state.showHex = true; state.showOct = true; state.showTet = true; state.showOcq = false;
         state.explodeTarget = 0.0; state.animatingExplode = true;
         selectPiece('tet[7]');
       } else if (preset === 'oct') {
-        state.showHex = true; state.showOct = true; state.showTet = false; state.showRes = false;
+        state.showHex = true; state.showOct = true; state.showTet = false; state.showOcq = false;
         state.explodeTarget = 0.0; state.animatingExplode = true;
         selectPiece('oct[0]');
-      } else if (preset === 'res') {
-        state.showHex = true; state.showOct = false; state.showTet = false; state.showRes = true;
+      } else if (preset === 'ocq') {
+        state.showHex = true; state.showOct = false; state.showTet = false; state.showOcq = true;
         state.explodeTarget = 0.25; state.animatingExplode = true;
-        selectPiece('res[0]');
+        selectPiece('ocq[0]');
       } else if (preset === 'exploded') {
-        state.showHex = true; state.showOct = true; state.showTet = true; state.showRes = true;
+        state.showHex = true; state.showOct = true; state.showTet = true; state.showOcq = true;
         state.explodeTarget = 1.15; state.animatingExplode = true;
       }
       syncCheckboxes();

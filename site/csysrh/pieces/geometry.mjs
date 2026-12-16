@@ -17,7 +17,7 @@ export function computeTetraDeterminant(verts) {
  * Buduje zorientowaną na zewnątrz BufferGeometry (w układzie prawoskrętnym CSysRH)
  * z listy ścian trójkątnych [i0, i1, i2], odwracając kolejność (i1 <-> i2),
  * gdy iloczyn mieszany ((v1-v0)×(v2-v0)) · (faceCenter - bodyCenter) < 0.
- * Obsługuje również kolory wierzchołków (np. dla wyróżnienia ścianek zewn./wewn. w `res`).
+ * Obsługuje również kolory wierzchołków (np. dla wyróżnienia ścianek zewn./wewn. w `ocq`).
  */
 export function buildOutwardGeometry(unitVerts, triIndices, unitCenter, faceColorFn) {
   const positions = [];

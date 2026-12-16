@@ -9,6 +9,14 @@ import { axesGroup, modelRoot } from './stage.mjs';
 export function applyStateToScene() {
   // Skalowanie całego modelu o parametr λ (wierzchołki bazowe są w jednostkach λ, tj. ±0.5)
   modelRoot.scale.setScalar(state.lambda);
+  axesGroup.scale.setScalar(state.lambda);
+
+  // Położenie i obrót jak setCenter i setRotation w CubeParts: układ prawoskrętny,
+  // najpierw oś X, potem Y, potem Z, osie stoją w miejscu (w Three.js to kolejność 'ZYX')
+  const [ax, ay, az] = state.angles.map(THREE.MathUtils.degToRad);
+  modelRoot.position.fromArray(state.center);
+  modelRoot.rotation.set(ax, ay, az, 'ZYX');
+  modelRoot.updateMatrix();
 
   axesGroup.visible = state.showAxes;
 

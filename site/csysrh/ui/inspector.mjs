@@ -1,6 +1,7 @@
 // Panel inspektora: lista brył i szczegóły wybranej bryły.
 
 import { SYMBOLIC_DATA } from '../data/index.mjs';
+import { modelRoot } from '../scene/stage.mjs';
 import { allPieces, state } from '../state.mjs';
 
 export function populateInspectorDropdown() {
@@ -11,7 +12,7 @@ export function populateInspectorDropdown() {
     { key: 'hex', label: 'hex — Sześcian bazowy (1)' },
     { key: 'oct', label: 'oct — Ośmiościan wpisany (1)' },
     { key: 'tet', label: 'tet — Czworościany foremne (8)' },
-    { key: 'res', label: 'res — Kliny krawędziowe (12)' }
+    { key: 'ocq', label: 'ocq — Kliny krawędziowe (12)' }
   ];
 
   groupsMeta.forEach((gm) => {
@@ -31,6 +32,12 @@ export function populateInspectorDropdown() {
 
 function formatSymCoord(val) {
   return typeof val === 'string' ? `"${val}"` : String(val);
+}
+
+/** Punkt w liczbach: po przeskalowaniu przez λ, obrocie i przesunięciu. */
+function formatPlacedPoint(point) {
+  const coords = point.clone().applyMatrix4(modelRoot.matrix).toArray();
+  return `[ ${coords.map((n) => (Number(n.toFixed(4)) || 0).toFixed(4)).join(', ')} ]`;
 }
 
 export function renderInspectorDetails() {
@@ -76,11 +83,15 @@ export function renderInspectorDetails() {
     .join(',\n');
 
   const numVertsLines = piece.unitVerts
-    .map((v) => `    [ ${(v[0] * L).toFixed(4)}, ${(v[1] * L).toFixed(4)}, ${(v[2] * L).toFixed(4)} ]`)
+    .map((v) => `    ${formatPlacedPoint(new THREE.Vector3().fromArray(v))}`)
     .join(',\n');
 
   const symCenterStr = `[ ${piece.symCenter.map(formatSymCoord).join(', ')} ]`;
-  const numCenterStr = `[ ${(piece.unitCenter.x * L).toFixed(4)}, ${(piece.unitCenter.y * L).toFixed(4)}, ${(piece.unitCenter.z * L).toFixed(4)} ]`;
+  const numCenterStr = formatPlacedPoint(piece.unitCenter);
+
+  // Zapis symboliczny dotyczy kostki nieprzesuniętej i nieobróconej
+  const isPlaced = [...state.center, ...state.angles].some((n) => n !== 0);
+  const symNote = isPlaced ? ', przed przesunięciem i obrotem' : '';
 
   const areasSymStr = `[ ${meta.areasSym.map((a) => `"${a}"`).join(', ')} ]`;
   const areasNumArr = meta.areasSym.map((a) => {
@@ -96,7 +107,7 @@ ${meta.volumeSym}   // = ${volNum.toFixed(6)} (dla λ = ${L.toFixed(2)})
 AREAS:
 ${areasSymStr}
 // liczbowo: [ ${areasNumArr.join(', ')} ]
-VERTICES (symbolicznie):
+VERTICES (symbolicznie${symNote}):
 [
 ${symVertsLines}
 ]
@@ -104,7 +115,7 @@ VERTICES (liczbowo dla λ = ${L.toFixed(2)}):
 [
 ${numVertsLines}
 ]
-CENTER:
+CENTER${isPlaced ? ' (symbolicznie' + symNote + ')' : ''}:
 ${symCenterStr}
 // liczbowo: ${numCenterStr}`;
 

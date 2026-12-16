@@ -5,6 +5,6 @@
 import { hex } from './hex.mjs';
 import { oct } from './oct.mjs';
 import { tet } from './tet.mjs';
-import { res } from './res.mjs';
+import { ocq } from './ocq.mjs';
 
-export const SYMBOLIC_DATA = { hex, oct, tet, res };
+export const SYMBOLIC_DATA = { hex, oct, tet, ocq };

@@ -57,3 +57,23 @@
       height: 100%;
       outline: none;
     }
+    /* Zwijane panele w Sterowaniu: klik w nagłówek */
+    .panel-section > summary {
+      list-style: none;
+      cursor: pointer;
+    }
+    .panel-section > summary::-webkit-details-marker {
+      display: none;
+    }
+    .panel-section > summary > :first-child::before {
+      content: '▸';
+      display: inline-block;
+      width: 1.1em;
+      color: #38bdf8;
+    }
+    .panel-section[open] > summary > :first-child::before {
+      content: '▾';
+    }
+    .panel-section > summary:hover > :first-child {
+      color: #e2e8f0;
+    }

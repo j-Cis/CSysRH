@@ -1,8 +1,8 @@
 // Dane: kliny krawędziowe (12 brył).
 
-export const res = {
-  group: 'res',
-  title: 'Klin krawędziowy — ćwiartka ośmiościanu (res)',
+export const ocq = {
+  group: 'ocq',
+  title: 'Klin krawędziowy — ćwiartka ośmiościanu (ocq)',
   description: 'Jeden z 12 klinów krawędziowych dopełniających gwiazdę ośmioramienną do pełnego sześcianu. Posiada 2 ścianki zewnętrzne (λ²/4) na ścianach kostki i 2 wewnętrzne (√3·λ²/8).',
   volumeSym: 'λ³/24',
   volumeCoeff: 1 / 24,

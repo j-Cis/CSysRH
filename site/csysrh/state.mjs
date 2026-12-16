@@ -7,6 +7,8 @@ export const pickableMeshes = [];
 // Stan aplikacji
 export const state = {
   lambda: 2.0,
+  center: [0, 0, 0], // położenie środka: X, Y, Z
+  angles: [0, 0, 0], // obrót w stopniach: aX, aY, aZ
   explode: 0.0, // 0.0 .. 2.5
   opacity: 0.88,
   showHex: true,

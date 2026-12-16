@@ -17,7 +17,7 @@ export function updateNumericReadouts() {
 
   document.getElementById('bal-oct').textContent = `λ³/6 = ${(L3 / 6).toFixed(4)}`;
   document.getElementById('bal-tet').textContent = `λ³/3 = ${(L3 / 3).toFixed(4)}`;
-  document.getElementById('bal-res').textContent = `λ³/2 = ${(L3 / 2).toFixed(4)}`;
+  document.getElementById('bal-ocq').textContent = `λ³/2 = ${(L3 / 2).toFixed(4)}`;
   document.getElementById('bal-hex').textContent = `λ³ = ${L3.toFixed(4)}`;
 
   renderInspectorDetails();

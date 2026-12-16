@@ -10,6 +10,7 @@ import { setupCameraReset } from './csysrh/ui/camera-reset.mjs';
 import { setupCopyButton } from './csysrh/ui/copy.mjs';
 import { populateInspectorDropdown } from './csysrh/ui/inspector.mjs';
 import { setupPanels } from './csysrh/ui/panels.mjs';
+import { setupPlacement } from './csysrh/ui/placement.mjs';
 import { setupPointerInteractions } from './csysrh/ui/pointer.mjs';
 import { setupPresets } from './csysrh/ui/presets.mjs';
 import { selectPiece } from './csysrh/ui/select.mjs';
@@ -33,6 +34,7 @@ window.onload = function () {
 
   // Panele i kontrolki
   setupSliders();
+  setupPlacement();
   setupToggles();
   setupPresets();
   setupCameraReset();

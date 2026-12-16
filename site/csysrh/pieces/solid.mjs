@@ -1,10 +1,10 @@
-// Wspólne dla oct, tet i res: składa jedną bryłę ze ścian, krawędzi i znaczników.
+// Wspólne dla oct, tet i ocq: składa jedną bryłę ze ścian, krawędzi i znaczników.
 
 import { modelRoot } from '../scene/stage.mjs';
 import { state } from '../state.mjs';
 import { createCenterMarker, createNormalsGroup } from './markers.mjs';
 
-// Ściany czworościanu jako numery wierzchołków (wspólne dla tet i res)
+// Ściany czworościanu jako numery wierzchołków (wspólne dla tet i ocq)
 export const tetraFaceCombos = [
   [0, 1, 2],
   [0, 1, 3],
@@ -13,7 +13,7 @@ export const tetraFaceCombos = [
 ];
 
 /**
- * Pomocniczy konstruktor pojedynczej bryły (oct / tet / res) z krawędziami, punktem CENTER i wektorami normalnymi.
+ * Pomocniczy konstruktor pojedynczej bryły (oct / tet / ocq) z krawędziami, punktem CENTER i wektorami normalnymi.
  */
 export function createSolidPiece({ id, group, index, geom, edgeColor, centerColor, unitCenter, unitVerts, symVerts, symCenter, detUnit }) {
   const mat = new THREE.MeshStandardMaterial({

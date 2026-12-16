@@ -113,6 +113,54 @@
           </div>
         </details>
 
+        <!-- Położenie środka i obrót kostki -->
+        <details open class="panel-section bg-slate-900/75 border border-slate-800/90 rounded-xl p-3 space-y-2.5">
+          <summary class="text-xs font-semibold uppercase tracking-wider text-slate-400"><span>Położenie i obrót</span></summary>
+          <div class="space-y-1.5">
+            <div class="text-xs text-slate-300">Środek kostki</div>
+            <label data-place="center" data-axis="0" class="flex items-center gap-2 text-xs">
+              <span class="w-6 shrink-0 font-mono-code font-semibold text-red-400">X</span>
+              <input type="range" min="-5" max="5" step="0.05" value="0" class="flex-1 min-w-0" />
+              <input type="number" step="0.05" value="0" class="w-16 shrink-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-1 text-right font-mono-code text-slate-200" />
+              <span class="w-2 shrink-0 text-slate-500"></span>
+            </label>
+            <label data-place="center" data-axis="1" class="flex items-center gap-2 text-xs">
+              <span class="w-6 shrink-0 font-mono-code font-semibold text-green-400">Y</span>
+              <input type="range" min="-5" max="5" step="0.05" value="0" class="flex-1 min-w-0" />
+              <input type="number" step="0.05" value="0" class="w-16 shrink-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-1 text-right font-mono-code text-slate-200" />
+              <span class="w-2 shrink-0 text-slate-500"></span>
+            </label>
+            <label data-place="center" data-axis="2" class="flex items-center gap-2 text-xs">
+              <span class="w-6 shrink-0 font-mono-code font-semibold text-sky-400">Z</span>
+              <input type="range" min="-5" max="5" step="0.05" value="0" class="flex-1 min-w-0" />
+              <input type="number" step="0.05" value="0" class="w-16 shrink-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-1 text-right font-mono-code text-slate-200" />
+              <span class="w-2 shrink-0 text-slate-500"></span>
+            </label>
+          </div>
+          <div class="space-y-1.5 pt-2 border-t border-slate-800/70">
+            <div class="text-xs text-slate-300">Obrót (układ prawoskrętny)</div>
+            <label data-place="angles" data-axis="0" class="flex items-center gap-2 text-xs">
+              <span class="w-6 shrink-0 font-mono-code font-semibold text-red-400">aX</span>
+              <input type="range" min="-180" max="180" step="1" value="0" class="flex-1 min-w-0" />
+              <input type="number" step="1" value="0" class="w-16 shrink-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-1 text-right font-mono-code text-slate-200" />
+              <span class="w-2 shrink-0 text-slate-500">°</span>
+            </label>
+            <label data-place="angles" data-axis="1" class="flex items-center gap-2 text-xs">
+              <span class="w-6 shrink-0 font-mono-code font-semibold text-green-400">aY</span>
+              <input type="range" min="-180" max="180" step="1" value="0" class="flex-1 min-w-0" />
+              <input type="number" step="1" value="0" class="w-16 shrink-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-1 text-right font-mono-code text-slate-200" />
+              <span class="w-2 shrink-0 text-slate-500">°</span>
+            </label>
+            <label data-place="angles" data-axis="2" class="flex items-center gap-2 text-xs">
+              <span class="w-6 shrink-0 font-mono-code font-semibold text-sky-400">aZ</span>
+              <input type="range" min="-180" max="180" step="1" value="0" class="flex-1 min-w-0" />
+              <input type="number" step="1" value="0" class="w-16 shrink-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-1 text-right font-mono-code text-slate-200" />
+              <span class="w-2 shrink-0 text-slate-500">°</span>
+            </label>
+            <p class="text-[11px] text-slate-500">Kolejność: aX, potem aY, potem aZ</p>
+          </div>
+        </details>
+
         <!-- Presety widoku -->
         <details open class="panel-section bg-slate-900/75 border border-slate-800/90 rounded-xl p-3 space-y-2">
           <summary class="text-xs font-semibold uppercase tracking-wider text-slate-400"><span>Presety widoku</span></summary>

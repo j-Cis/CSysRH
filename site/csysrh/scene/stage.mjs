@@ -1,8 +1,8 @@
 // Scena 3D: kamera, światła, siatka, obracanie myszą.
 
 export let scene, camera, renderer, controls, raycaster, pointer;
-export let modelRoot;       // skalowany przez aktualne λ
-export let axesGroup;       // osie CSysRH + znaczniki ±λ/2
+export let modelRoot;       // skalowany przez aktualne λ, przesuwany i obracany
+export let axesGroup;       // osie CSysRH + znaczniki ±λ/2, stoją w miejscu
 export let highlightGroup;  // podświetlenie wybranych wierzchołków i środka ciężkości
 
 export function createStage() {
@@ -53,7 +53,7 @@ export function createStage() {
   scene.add(modelRoot);
 
   axesGroup = new THREE.Group();
-  modelRoot.add(axesGroup);
+  scene.add(axesGroup);
 
   highlightGroup = new THREE.Group();
   modelRoot.add(highlightGroup);

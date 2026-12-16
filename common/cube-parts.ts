@@ -1,8 +1,8 @@
 import { add, cos, type Exact, mul, type Num, scale, sin, toExact } from "./num-root.ts";
 import { type Print, type PrintCount, printList, printTuple, printValue, type Value } from "./print.ts";
 
-/** Rodzaj bryły: sześcian, ośmiościan, czworościan foremny, czworościan z reszty. */
-export type Body = "hex" | "oct" | "tet" | "res";
+/** Rodzaj bryły: sześcian, ośmiościan, czworościan foremny, ćwiartka ośmiościanu. */
+export type Body = "hex" | "oct" | "tet" | "ocq";
 
 export type Lambda = number | "λ";
 
@@ -34,8 +34,8 @@ const VERTICES: Readonly<Record<Body, readonly ( readonly Local[] )[]>> = {
 	// 8 czworościanów foremnych: ściana ośmiościanu + narożnik sześcianu
 	tet: CORNERS.map( ( [ x, y, z ] ): Local[] => [ [ x, 0, 0 ], [ 0, y, 0 ], [ 0, 0, z ], [ x, y, z ] ] ),
 
-	// 12 czworościanów reszty: krawędź sześcianu + środki 2 ścian, które się na niej stykają
-	res: SIGNS.flatMap( (s) =>
+	// 12 ćwiartek ośmiościanu: krawędź sześcianu + środki 2 ścian, które się na niej stykają
+	ocq: SIGNS.flatMap( (s) =>
 		SIGNS.flatMap( (t): Local[][] => [
 			[ [ -1, s, t ], [ 1, s, t ], [ 0, s, 0 ], [ 0, 0, t ] ],
 			[ [ s, -1, t ], [ s, 1, t ], [ s, 0, 0 ], [ 0, 0, t ] ],
@@ -49,7 +49,7 @@ const VOLUME: Readonly<Record<Body, Num>> = {
 	hex: [ 1, 0, 0, 0, 1 ],
 	oct: [ 1, 0, 0, 0, 6 ],
 	tet: [ 1, 0, 0, 0, 24 ],
-	res: [ 1, 0, 0, 0, 24 ],
+	ocq: [ 1, 0, 0, 0, 24 ],
 };
 
 /** Ściana sześcianu: λ². */
@@ -66,14 +66,14 @@ const FACE_AREAS: Readonly<Record<Body, readonly Num[]>> = {
 	hex: [ SQUARE, SQUARE, SQUARE, SQUARE, SQUARE, SQUARE ],
 	oct: [ TRIANGLE, TRIANGLE, TRIANGLE, TRIANGLE, TRIANGLE, TRIANGLE, TRIANGLE, TRIANGLE ],
 	tet: [ TRIANGLE, TRIANGLE, TRIANGLE, TRIANGLE ],
-	res: [ QUARTER, QUARTER, TRIANGLE, TRIANGLE ],
+	ocq: [ QUARTER, QUARTER, TRIANGLE, TRIANGLE ],
 };
 
 const LETTER = { 1: "λ", 2: "λ²", 3: "λ³" } as const;
 
 /**
  * Sześcian o boku λ pocięty na 1 ośmiościan foremny,
- * 8 czworościanów foremnych i 12 przystających czworościanów reszty.
+ * 8 czworościanów foremnych i 12 ćwiartek ośmiościanu.
  */
 export default class CubeParts {
 	#lambda: Lambda;
