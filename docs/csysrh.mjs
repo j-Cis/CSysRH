@@ -27,7 +27,7 @@ import { selectPiece } from './csysrh/ui/select.mjs';
 import { setupSliders } from './csysrh/ui/sliders.mjs';
 import { setupToggles } from './csysrh/ui/toggles.mjs';
 
-window.onload = function () {
+function start() {
   // Scena i bryły
   createStage();
   resetView();
@@ -62,4 +62,8 @@ window.onload = function () {
   setupPanels();
 
   animate();
-};
+}
+
+// Plik może się wczytać przed zdarzeniem load albo po nim
+if (document.readyState === 'complete') start();
+else window.addEventListener('load', start);

@@ -1103,7 +1103,45 @@
     </div>
   </footer>
 
-  <script type="module" src="csysrh.mjs"></script>
+  <!-- Przeglądarka trzyma pliki w pamięci do 10 minut. Po zmianie na stronie mieszała stare z nowymi
+       i model się nie pokazywał. Dlatego przed startem pytamy serwer o świeżą wersję każdego pliku. -->
+  <script type="module">
+    const getText = async (url, cache) => (await fetch(url, { cache })).text();
+
+    // Sama strona: jeśli na serwerze jest nowsza, wczytujemy ją od nowa (najwyżej raz)
+    async function isPageOld() {
+      const page = location.href.split('#')[0];
+      const shown = await getText(page, 'force-cache');
+      const fresh = await getText(page, 'no-cache');
+      if (shown === fresh || sessionStorage.getItem('reloaded')) {
+        sessionStorage.removeItem('reloaded');
+        return false;
+      }
+      sessionStorage.setItem('reloaded', '1');
+      return true;
+    }
+
+    // Plik startowy i wszystko, co importuje
+    const seen = new Set();
+    async function refresh(url) {
+      if (seen.has(url)) return;
+      seen.add(url);
+      const code = await getText(url, 'no-cache');
+      const imports = [...code.matchAll(/from '(\.[^']+)'/g)].map((m) => new URL(m[1], url).href);
+      await Promise.all(imports.map(refresh));
+    }
+
+    const entry = new URL('csysrh.mjs', location.href).href;
+    let isOld = false;
+    try {
+      isOld = await isPageOld();
+      if (!isOld) await refresh(entry);
+    } catch (_err) {
+      // Bez sieci startujemy z tego, co jest w pamięci
+    }
+    if (isOld) location.reload();
+    else await import(entry);
+  </script>
 </body>
 
 </html>
