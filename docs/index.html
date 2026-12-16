@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="pl" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSysRH — Rozkład Sześcianu o boku λ (hex / oct / tet / ocq)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Czcionka Inter oraz JetBrains Mono do terminala main.ts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <!-- Three.js r128 + OrbitControls -->
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script
+    src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <link rel="stylesheet" href="csysrh.css">
+</head>
+
+<body class="w-screen h-screen flex flex-col bg-[#090d16] text-slate-200">
+
+  <!-- Górny pasek nagłówkowy CAD -->
+  <header
+    class="h-12 shrink-0 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur-md px-3 sm:px-5 flex items-center justify-between z-20">
+    <div class="flex items-center gap-3">
+      <div
+        class="w-7 h-7 rounded-lg bg-sky-500/15 border border-sky-400/40 flex items-center justify-center text-sky-400 font-mono-code text-xs font-bold shadow-inner">
+        RH
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1
+            class="text-xs sm:text-sm font-semibold tracking-wide text-slate-100">
+            CSysRH — Rozkład Sześcianu <span
+              class="text-sky-400 font-mono-code">λ</span></h1>
+          <span
+            class="hidden md:inline-block text-[11px] font-mono-code px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-300 border border-slate-700/70">main.ts
+            • 24/24 λ³</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bilans objętości na żywo -->
+    <div
+      class="hidden lg:flex items-center gap-2 text-xs font-mono-code bg-slate-900/90 border border-slate-800 px-3 py-1.5 rounded-lg">
+      <span class="text-slate-400">Bilans V:</span>
+      <span class="text-amber-400 font-semibold"
+        title="oct: 1 × λ³/6">4/24</span>
+      <span class="text-slate-500">+</span>
+      <span class="text-cyan-400 font-semibold"
+        title="tet: 8 × λ³/24">8/24</span>
+      <span class="text-slate-500">+</span>
+      <span class="text-indigo-400 font-semibold"
+        title="ocq: 12 × λ³/24">12/24</span>
+      <span class="text-slate-500">=</span>
+      <span class="text-emerald-400 font-semibold">24/24 λ³</span>
+      <span class="text-slate-600">|</span>
+      <span id="header-total-vol" class="text-slate-200">V = 8.0000</span>
+    </div>
+
+    <!-- Przyciski mobilnych paneli oraz resetu kamery -->
+    <div class="flex items-center gap-1.5">
+      <button id="btn-toggle-left"
+        class="lg:hidden px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">
+        Sterowanie
+      </button>
+      <button id="btn-toggle-right"
+        class="lg:hidden px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">
+        Inspektor
+      </button>
+      <button id="btn-toggle-names"
+        class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition"
+        title="Przełącz prawy panel: Nazwy osi albo Inspektor">
+        Nazwy osi
+      </button>
+      <button id="btn-reset-cam"
+        class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-300 transition flex items-center gap-1.5"
+        title="Resetuj widok kamery">
+        <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor"
+          stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        <span class="hidden sm:inline">Kamera</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Główna przestrzeń robocza -->
+  <div class="relative flex-1 flex overflow-hidden">
+
+    <!-- LEWY PANEL: Sterowanie geometrią, parametrem λ, rozsuwaniem i warstwami -->
+    <aside id="panel-left"
+      class="w-80 max-w-[88vw] shrink-0 bg-slate-950/95 lg:bg-slate-950/85 backdrop-blur-md border-r border-slate-800/90 flex flex-col z-20 absolute lg:static inset-y-0 left-0 transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="flex-1 overflow-y-auto p-3.5 space-y-4">
+
+        <!-- Parametry główne: Rozsunięcie & Lambda -->
+        <details open
+          class="panel-section bg-slate-900/75 border border-slate-800/90 rounded-xl p-3 space-y-3.5">
+          <summary class="flex items-center justify-between">
+            <span
+              class="text-xs font-semibold uppercase tracking-wider text-slate-400">Parametry
+              modelu</span>
+            <button id="btn-animate-explode"
+              class="px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/30 transition flex items-center gap-1">
+              <span id="explode-btn-label">Rozsuń</span>
+            </button>
+          </summary>
+
+          <!-- Suwak Explode -->
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <label for="slider-explode"
+                class="text-slate-300 font-medium">Rozsunięcie (Explode)</label>
+              <span id="label-explode"
+                class="font-mono-code text-sky-400 font-semibold">0%</span>
+            </div>
+            <input id="slider-explode" type="range" min="0" max="250" step="1"
+              value="0" class="w-full" />
+            <p class="text-[11px] text-slate-500">Przesunięcie wzdłuż wektora
+              <code class="text-slate-400">CENTER × k</code></p>
+          </div>
+
+          <!-- Suwak Lambda -->
+          <div class="space-y-1 pt-1 border-t border-slate-800/70">
+            <div class="flex justify-between text-xs">
+              <label for="slider-lambda"
+                class="text-slate-300 font-medium">Krawędź sześcianu <span
+                  class="font-mono-code text-sky-400">λ</span></label>
+              <span id="label-lambda"
+                class="font-mono-code text-emerald-400 font-semibold">λ =
+                2.00</span>
+            </div>
+            <input id="slider-lambda" type="range" min="0.5" max="4.0"
+              step="0.05" value="2.0" class="w-full" />
+            <div
+              class="grid grid-cols-3 gap-1.5 pt-1 text-[11px] font-mono-code text-center">
+              <div
+                class="bg-slate-950/80 border border-slate-800 rounded-md py-1 px-1">
+                <div class="text-slate-500">λ/2</div>
+                <div id="stat-half-l" class="text-slate-200">1.000</div>
+              </div>
+              <div
+                class="bg-slate-950/80 border border-slate-800 rounded-md py-1 px-1">
+                <div class="text-slate-500">λ²</div>
+                <div id="stat-l2" class="text-slate-200">4.000</div>
+              </div>
+              <div
+                class="bg-slate-950/80 border border-slate-800 rounded-md py-1 px-1">
+                <div class="text-slate-500">λ³</div>
+                <div id="stat-l3" class="text-slate-200">8.000</div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Położenie środka i obrót kostki -->
+        <details open
+          class="panel-section bg-slate-900/75 border border-slate-800/90 rounded-xl p-3 space-y-2.5">
+          <summary
+            class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <span>Położenie i obrót</span></summary>
+          <div class="space-y-1.5">
+            <div class="text-xs text-slate-300">Środek kostki</div>
+            <label data-place="center" data-axis="0"
+              class="flex items-center gap-2 text-xs">
+              <span
+                class="w-6 shrink-0 font-mono-code font-semibold text-red-400">X</span>
+              <input type="range" min="-5" max="5" step="0.05" value="0"
+                class="flex-1 min-w-0" />
+              <input type="number" step="0.05" value="0"
+                class="w-16 shrink-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-1 text-right font-mono-code text-slate-200" />
+              <span class="w-2 shrink-0 text-slate-500"></span>
+            </label>
+            <label data-place="center" data-axis="1"
+              class="flex items-center gap-2 text-xs">
+              <span
+                class="w-6 shrink-0 font-mono-code font-semibold text-green-400">Y</span>
+              <input type="range" min="-5" max="5" step="0.05" value="0"
+                class="flex-1 min-w-0" />
+              <input type="number" step="0.05" value="0"
+                class="w-16 shrink-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-1 text-right font-mono-code text-slate-200" />
+              <span class="w-2 shrink-0 text-slate-500"></span>
+            </label>
+            <label data-place="center" data-axis="2"
+              class="flex items-center gap-2 text-xs">
+              <span
+                class="w-6 shrink-0 font-mono-code font-semibold text-sky-400">Z</span>
+              <input type="range" min="-5" max="5" step="0.05" value="0"
+                class="flex-1 min-w-0" />
+              <input type="number" step="0.05" value="0"
+                class="w-16 shrink-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-1 text-right font-mono-code text-slate-200" />
+              <span class="w-2 shrink-0 text-slate-500"></span>
+            </label>
+          </div>
+          <div class="space-y-1.5 pt-2 border-t border-slate-800/70">
+            <div class="text-xs text-slate-300">Obrót (układ prawoskrętny)</div>
+            <label data-place="angles" data-axis="0"
+              class="flex items-center gap-2 text-xs">
+              <span
+                class="w-6 shrink-0 font-mono-code font-semibold text-red-400">aX</span>
+              <input type="range" min="-180" max="180" step="1" value="0"
+                class="flex-1 min-w-0" />
+              <input type="number" step="1" value="0"
+                class="w-16 shrink-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-1 text-right font-mono-code text-slate-200" />
+              <span class="w-2 shrink-0 text-slate-500">°</span>
+            </label>
+            <label data-place="angles" data-axis="1"
+              class="flex items-center gap-2 text-xs">
+              <span
+                class="w-6 shrink-0 font-mono-code font-semibold text-green-400">aY</span>
+              <input type="range" min="-180" max="180" step="1" value="0"
+                class="flex-1 min-w-0" />
+              <input type="number" step="1" value="0"
+                class="w-16 shrink-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-1 text-right font-mono-code text-slate-200" />
+              <span class="w-2 shrink-0 text-slate-500">°</span>
+            </label>
+            <label data-place="angles" data-axis="2"
+              class="flex items-center gap-2 text-xs">
+              <span
+                class="w-6 shrink-0 font-mono-code font-semibold text-sky-400">aZ</span>
+              <input type="range" min="-180" max="180" step="1" value="0"
+                class="flex-1 min-w-0" />
+              <input type="number" step="1" value="0"
+                class="w-16 shrink-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-1 text-right font-mono-code text-slate-200" />
+              <span class="w-2 shrink-0 text-slate-500">°</span>
+            </label>
+            <p class="text-[11px] text-slate-500">Kolejność: aX, potem aY, potem
+              aZ</p>
+          </div>
+        </details>
+
+        <!-- Presety widoku -->
+        <details open
+          class="panel-section bg-slate-900/75 border border-slate-800/90 rounded-xl p-3 space-y-2">
+          <summary
+            class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <span>Presety widoku</span></summary>
+          <div class="grid grid-cols-1 gap-1.5">
+            <button data-preset="full"
+              class="preset-btn text-left px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-800 border border-slate-700/80 text-slate-200 transition flex items-center justify-between">
+              <span>Pełny sześcian (oct + tet + ocq)</span>
+              <span
+                class="font-mono-code text-[11px] text-emerald-400">24/24</span>
+            </button>
+            <button data-preset="stella"
+              class="preset-btn text-left px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition flex items-center justify-between">
+              <span>Gwiazda ośmioramienna (Stella Octangula)</span>
+              <span
+                class="font-mono-code text-[11px] text-cyan-400">12/24</span>
+            </button>
+            <button data-preset="oct"
+              class="preset-btn text-left px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition flex items-center justify-between">
+              <span>Tylko ośmiościan centralny (oct)</span>
+              <span
+                class="font-mono-code text-[11px] text-amber-400">4/24</span>
+            </button>
+            <button data-preset="ocq"
+              class="preset-btn text-left px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition flex items-center justify-between">
+              <span>Dopełnienie krawędziowe (12 × ocq)</span>
+              <span
+                class="font-mono-code text-[11px] text-indigo-400">12/24</span>
+            </button>
+            <button data-preset="exploded"
+              class="preset-btn text-left px-2.5 py-1.5 rounded-lg text-xs font-medium bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-300 transition flex items-center justify-between">
+              <span>Widok rozsunięty (Exploded 115%)</span>
+              <span class="font-mono-code text-[11px] text-sky-400">3D</span>
+            </button>
+          </div>
+        </details>
+
+        <!-- Grupy brył z main.ts -->
+        <details open
+          class="panel-section bg-slate-900/75 border border-slate-800/90 rounded-xl p-3 space-y-2.5">
+          <summary class="flex items-center justify-between">
+            <span
+              class="text-xs font-semibold uppercase tracking-wider text-slate-400">Grupy
+              brył (main.ts)</span>
+            <span
+              class="text-[11px] font-mono-code text-slate-500">Widoczność</span>
+          </summary>
+
+          <!-- hex -->
+          <label
+            class="flex items-center justify-between p-2 rounded-lg bg-slate-950/70 border border-slate-800/80 cursor-pointer hover:border-slate-700 transition">
+            <div class="flex items-center gap-2.5">
+              <span
+                class="w-3 h-3 rounded-sm bg-slate-300/30 border border-slate-300 inline-block"></span>
+              <div>
+                <div
+                  class="text-xs font-semibold font-mono-code text-slate-200">
+                  hex <span class="text-slate-500 font-normal">(1 szt.)</span>
+                </div>
+                <div class="text-[11px] text-slate-400 font-mono-code">V = λ³ •
+                  6 × λ²</div>
+              </div>
+            </div>
+            <input id="chk-hex" type="checkbox" checked
+              class="w-4 h-4 accent-sky-400 rounded cursor-pointer" />
+          </label>
+
+          <!-- oct -->
+          <label
+            class="flex items-center justify-between p-2 rounded-lg bg-slate-950/70 border border-amber-500/30 cursor-pointer hover:border-amber-400/60 transition">
+            <div class="flex items-center gap-2.5">
+              <span
+                class="w-3 h-3 rounded-sm bg-amber-400 inline-block shadow-[0_0_8px_rgba(251,191,36,0.6)]"></span>
+              <div>
+                <div
+                  class="text-xs font-semibold font-mono-code text-amber-300">
+                  oct <span class="text-slate-400 font-normal">(1 szt.)</span>
+                </div>
+                <div class="text-[11px] text-slate-400 font-mono-code">V = λ³/6
+                  (4/24) • 8 × √3·λ²/8</div>
+              </div>
+            </div>
+            <input id="chk-oct" type="checkbox" checked
+              class="w-4 h-4 accent-amber-400 rounded cursor-pointer" />
+          </label>
+
+          <!-- tet -->
+          <label
+            class="flex items-center justify-between p-2 rounded-lg bg-slate-950/70 border border-cyan-500/30 cursor-pointer hover:border-cyan-400/60 transition">
+            <div class="flex items-center gap-2.5">
+              <span
+                class="w-3 h-3 rounded-sm bg-cyan-400 inline-block shadow-[0_0_8px_rgba(34,211,238,0.6)]"></span>
+              <div>
+                <div class="text-xs font-semibold font-mono-code text-cyan-300">
+                  tet <span class="text-slate-400 font-normal">(8 szt.)</span>
+                </div>
+                <div class="text-[11px] text-slate-400 font-mono-code">8 × λ³/24
+                  = λ³/3 • 4 × √3·λ²/8</div>
+              </div>
+            </div>
+            <input id="chk-tet" type="checkbox" checked
+              class="w-4 h-4 accent-cyan-400 rounded cursor-pointer" />
+          </label>
+
+          <!-- ocq -->
+          <label
+            class="flex items-center justify-between p-2 rounded-lg bg-slate-950/70 border border-indigo-500/30 cursor-pointer hover:border-indigo-400/60 transition">
+            <div class="flex items-center gap-2.5">
+              <span
+                class="w-3 h-3 rounded-sm bg-indigo-400 inline-block shadow-[0_0_8px_rgba(129,140,248,0.6)]"></span>
+              <div>
+                <div
+                  class="text-xs font-semibold font-mono-code text-indigo-300">
+                  ocq <span class="text-slate-400 font-normal">(12 szt.)</span>
+                </div>
+                <div class="text-[11px] text-slate-400 font-mono-code">12 ×
+                  λ³/24 = λ³/2 • 2×λ²/4 + 2×√3λ²/8</div>
+              </div>
+            </div>
+            <input id="chk-ocq" type="checkbox" checked
+              class="w-4 h-4 accent-indigo-400 rounded cursor-pointer" />
+          </label>
+
+          <!-- Legenda ścianek ocq -->
+          <div
+            class="px-2 py-1.5 rounded-lg bg-slate-950/60 border border-slate-800/70 text-[11px] text-slate-400 flex items-center justify-between">
+            <span class="flex items-center gap-1.5">
+              <span
+                class="w-2.5 h-2.5 rounded-sm bg-indigo-400 inline-block"></span>
+              zewn. <code class="text-slate-300">λ²/4</code>
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span
+                class="w-2.5 h-2.5 rounded-sm bg-fuchsia-400 inline-block"></span>
+              wewn. <code class="text-slate-300">√3·λ²/8</code>
+            </span>
+          </div>
+        </details>
+
+        <!-- Opcje pomocnicze CSysRH -->
+        <details open
+          class="panel-section bg-slate-900/75 border border-slate-800/90 rounded-xl p-3 space-y-2.5">
+          <summary
+            class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <span>Pomocnicze i Cieniowanie (CSysRH)</span></summary>
+
+          <!-- Suwak krycia ścian -->
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <label for="slider-opacity" class="text-slate-300">Krycie ścian
+                (Opacity)</label>
+              <span id="label-opacity"
+                class="font-mono-code text-slate-300">88%</span>
+            </div>
+            <input id="slider-opacity" type="range" min="15" max="100" step="1"
+              value="88" class="w-full" />
+          </div>
+
+          <div class="grid grid-cols-1 gap-1.5 pt-1 text-xs">
+            <label
+              class="flex items-center justify-between py-1 px-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
+              <span class="text-slate-300">Osie CSysRH (+X, +Y, +Z i
+                ±λ/2)</span>
+              <input id="chk-axes" type="checkbox" checked
+                class="w-4 h-4 accent-sky-400 rounded" />
+            </label>
+            <label
+              class="flex items-center justify-between py-1 px-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
+              <span class="text-slate-300">Osie ścian sześcianu (3)<br /><span
+                  class="text-slate-400">ściany: <span
+                    class="text-slate-200">hex</span></span></span>
+              <input id="chk-cube-axes" type="checkbox" checked
+                class="w-4 h-4 shrink-0 accent-sky-400 rounded" />
+            </label>
+            <label
+              class="flex items-center justify-between py-1 px-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
+              <span class="text-slate-300">Przekątne sześcianu (4)<br /><span
+                  class="text-slate-400">środki: <span
+                    class="text-cyan-300">tet</span> · ściany: <span
+                    class="text-amber-300">oct</span>, <span
+                    class="text-cyan-300">tet</span></span></span>
+              <input id="chk-diagonal-axes" type="checkbox"
+                class="w-4 h-4 shrink-0 accent-sky-400 rounded" />
+            </label>
+            <label
+              class="flex items-center justify-between py-1 px-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
+              <span class="text-slate-300">Osie krawędzi sześcianu
+                (6)<br /><span class="text-slate-400">środki: <span
+                    class="text-indigo-300">ocq</span> · krawędzie: <span
+                    class="text-slate-200">hex</span>, <span
+                    class="text-amber-300">oct</span>, <span
+                    class="text-cyan-300">tet</span>, <span
+                    class="text-indigo-300">ocq</span></span></span>
+              <input id="chk-edge-axes" type="checkbox"
+                class="w-4 h-4 shrink-0 accent-sky-400 rounded" />
+            </label>
+            <label
+              class="flex items-center justify-between py-1 px-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
+              <span class="text-slate-300">Osie wspólnych ścian tet i ocq
+                (12)<br /><span class="text-slate-400">ściany: <span
+                    class="text-cyan-300">tet</span>, <span
+                    class="text-indigo-300">ocq</span></span></span>
+              <input id="chk-shared-face-axes" type="checkbox"
+                class="w-4 h-4 shrink-0 accent-sky-400 rounded" />
+            </label>
+            <label
+              class="flex items-center justify-between py-1 px-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
+              <span class="text-slate-300">Osie zewnętrznych ścian ocq
+                (12)<br /><span class="text-slate-400">ściany: <span
+                    class="text-indigo-300">ocq</span></span></span>
+              <input id="chk-outer-face-axes" type="checkbox"
+                class="w-4 h-4 shrink-0 accent-sky-400 rounded" />
+            </label>
+            <label
+              class="flex items-center justify-between py-1 px-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
+              <span class="text-slate-300">Osie wspólnych krawędzi tet i ocq
+                (12)<br /><span class="text-slate-400">krawędzie: <span
+                    class="text-cyan-300">tet</span>, <span
+                    class="text-indigo-300">ocq</span></span></span>
+              <input id="chk-shared-edge-axes" type="checkbox"
+                class="w-4 h-4 shrink-0 accent-sky-400 rounded" />
+            </label>
+            <label
+              class="flex items-center justify-between py-1 px-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
+              <span class="text-slate-300">Środki ciężkości (<code
+                  class="font-mono-code text-amber-300">CENTERS</code>)</span>
+              <input id="chk-centers" type="checkbox" checked
+                class="w-4 h-4 accent-sky-400 rounded" />
+            </label>
+            <label
+              class="flex items-center justify-between py-1 px-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
+              <span class="text-slate-300">Wektory normalne ścian <code
+                  class="font-mono-code text-emerald-400">(v₁-v₀)×(v₂-v₀)</code></span>
+              <input id="chk-normals" type="checkbox"
+                class="w-4 h-4 accent-sky-400 rounded" />
+            </label>
+            <label
+              class="flex items-center justify-between py-1 px-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
+              <span class="text-slate-300">Tryb szkieletowy (Wireframe)</span>
+              <input id="chk-wireframe" type="checkbox"
+                class="w-4 h-4 accent-sky-400 rounded" />
+            </label>
+          </div>
+        </details>
+
+      </div>
+    </aside>
+
+    <!-- ŚRODEK: Scena 3D WebGL -->
+    <main class="flex-1 relative bg-[#070b12] overflow-hidden">
+      <div id="canvas-container" class="w-full h-full"></div>
+
+      <!-- Pływający pasek informacyjny na dole sceny -->
+      <div
+        class="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 z-10">
+        <div
+          class="pointer-events-auto bg-slate-950/85 backdrop-blur-md border border-slate-800/90 px-3 py-1.5 rounded-xl text-[11px] text-slate-300 flex items-center gap-3 shadow-lg">
+          <span><strong class="text-sky-400">LPM:</strong> Obrót</span>
+          <span><strong class="text-sky-400">PPM:</strong> Przesunięcie</span>
+          <span><strong class="text-sky-400">Rolka:</strong> Zoom</span>
+          <span><strong class="text-emerald-400">Kliknięcie bryły:</strong>
+            Inspektor</span>
+        </div>
+
+        <div id="hover-badge"
+          class="hidden bg-slate-950/90 backdrop-blur-md border border-sky-500/40 px-3 py-1.5 rounded-xl text-xs font-mono-code text-sky-300 shadow-lg">
+          Wskazano: —
+        </div>
+      </div>
+    </main>
+
+    <!-- PRAWY PANEL: Interaktywny Inspektor main.ts -->
+    <aside id="panel-right"
+      class="w-96 max-w-[92vw] shrink-0 bg-slate-950/95 lg:bg-slate-950/85 backdrop-blur-md border-l border-slate-800/90 flex flex-col z-20 absolute lg:static inset-y-0 right-0 transform translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="p-3.5 border-b border-slate-800/90 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span
+            class="text-xs font-semibold uppercase tracking-wider text-slate-400">Inspektor
+            Bryły (main.ts)</span>
+          <button id="btn-clear-selection"
+            class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+            Pokaż wszystkie
+          </button>
+        </div>
+
+        <!-- Lista wyboru bryły -->
+        <div class="flex items-center gap-2">
+          <select id="select-piece"
+            class="w-full bg-slate-900 border border-slate-700/90 rounded-lg px-2.5 py-1.5 text-xs font-mono-code text-slate-100 focus:outline-none focus:border-sky-400">
+            <!-- Wypełniane dynamicznie przez JS: hex[0], oct[0], tet[0..7], ocq[0..11] -->
+          </select>
+          <label
+            class="shrink-0 flex items-center gap-1.5 text-xs text-slate-300 bg-slate-900 border border-slate-800 px-2.5 py-1.5 rounded-lg cursor-pointer"
+            title="Izoluj wybraną bryłę (przygaś pozostałe)">
+            <input id="chk-isolate" type="checkbox"
+              class="w-3.5 h-3.5 accent-sky-400 rounded" />
+            <span>Izoluj</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Szczegóły wybranej bryły -->
+      <div class="flex-1 overflow-y-auto p-3.5 space-y-3.5">
+
+        <!-- Karta podsumowania bryły -->
+        <div id="inspector-card"
+          class="bg-slate-900/80 border border-slate-800 rounded-xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span id="insp-color-dot"
+                class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>
+              <h2 id="insp-title"
+                class="text-sm font-bold font-mono-code text-slate-100">oct[0]
+              </h2>
+            </div>
+            <span id="insp-fraction"
+              class="text-xs font-mono-code px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30">4
+              / 24 λ³</span>
+          </div>
+
+          <p id="insp-desc" class="text-xs text-slate-400 leading-relaxed">
+            Wpisany ośmiościan foremny o wierzchołkach w środkach 6 ścian
+            sześcianu bazowego.
+          </p>
+
+          <!-- Objętość i Pole całkowite wybranej bryły -->
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <div
+              class="bg-slate-950/80 border border-slate-800/90 rounded-lg p-2">
+              <div class="text-[10px] uppercase tracking-wider text-slate-500">
+                VOLUME (1 szt.)</div>
+              <div id="insp-vol-sym"
+                class="text-xs font-mono-code text-emerald-400 font-semibold mt-0.5">
+                λ³/6</div>
+              <div id="insp-vol-num"
+                class="text-[11px] font-mono-code text-slate-300">= 1.333333
+              </div>
+            </div>
+            <div
+              class="bg-slate-950/80 border border-slate-800/90 rounded-lg p-2">
+              <div class="text-[10px] uppercase tracking-wider text-slate-500">
+                SUMA AREAS</div>
+              <div id="insp-area-sym"
+                class="text-xs font-mono-code text-sky-400 font-semibold mt-0.5">
+                √3·λ²</div>
+              <div id="insp-area-num"
+                class="text-[11px] font-mono-code text-slate-300">= 6.928203
+              </div>
+            </div>
+          </div>
+
+          <!-- Orientacja wyznacznika z main.ts (CSysRH) -->
+          <div id="insp-det-box"
+            class="bg-slate-950/80 border border-slate-800/90 rounded-lg p-2 flex items-center justify-between text-xs font-mono-code">
+            <span class="text-slate-400"
+              title="Wyznacznik det(v1-v0, v2-v0, v3-v0) w oryginalnej kolejności z main.ts">det(main.ts):</span>
+            <span id="insp-det-val"
+              class="text-emerald-400 font-semibold">—</span>
+          </div>
+        </div>
+
+        <!-- Wyjście w stylu terminala Deno main.ts -->
+        <div
+          class="bg-[#06090f] border border-slate-800 rounded-xl overflow-hidden">
+          <div
+            class="px-3 py-1.5 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
+            <span class="text-[11px] font-mono-code text-slate-400">deno run
+              main.ts — dane symboliczne i liczbowe</span>
+            <button id="btn-copy-json"
+              class="text-[11px] font-mono-code text-sky-400 hover:text-sky-300 transition">Kopiuj</button>
+          </div>
+          <pre id="insp-terminal"
+            class="p-3 text-[11px] leading-relaxed font-mono-code text-slate-200 overflow-x-auto whitespace-pre">
+          </pre>
+        </div>
+
+        <!-- Tabela bilansu objętości całego rozkładu -->
+        <div
+          class="bg-slate-900/75 border border-slate-800/90 rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span
+              class="text-xs font-semibold uppercase tracking-wider text-slate-400">Bilans
+              rozkładu sześcianu</span>
+            <span class="text-[11px] font-mono-code text-emerald-400">1 : 2 :
+              3</span>
+          </div>
+
+          <!-- Pasek proporcji 4/24 + 8/24 + 12/24 -->
+          <div
+            class="w-full h-2.5 rounded-full overflow-hidden flex bg-slate-950 border border-slate-800">
+            <div class="bg-amber-400 h-full" style="width: 16.6667%"
+              title="oct: 4/24"></div>
+            <div class="bg-cyan-400 h-full" style="width: 33.3333%"
+              title="8×tet: 8/24"></div>
+            <div class="bg-indigo-400 h-full" style="width: 50.0000%"
+              title="12×ocq: 12/24"></div>
+          </div>
+
+          <div class="space-y-1 text-[11px] font-mono-code pt-1">
+            <div class="flex justify-between text-amber-300">
+              <span>1 × V_oct (4/24):</span>
+              <span id="bal-oct">λ³/6 = 1.3333</span>
+            </div>
+            <div class="flex justify-between text-cyan-300">
+              <span>8 × V_tet (8/24):</span>
+              <span id="bal-tet">λ³/3 = 2.6667</span>
+            </div>
+            <div class="flex justify-between text-indigo-300">
+              <span>12 × V_ocq (12/24):</span>
+              <span id="bal-ocq">λ³/2 = 4.0000</span>
+            </div>
+            <div
+              class="flex justify-between text-emerald-300 border-t border-slate-800 pt-1 font-semibold">
+              <span>V_hex (24/24):</span>
+              <span id="bal-hex">λ³ = 8.0000</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- PANEL NAZW OSI: pokazuje się zamiast inspektora, kolejne kolekcje nazw to kolejne zwijane sekcje -->
+    <aside id="panel-names"
+      class="hidden w-96 max-w-[92vw] shrink-0 bg-slate-950/95 lg:bg-slate-950/85 backdrop-blur-md border-l border-slate-800/90 z-20 absolute lg:static inset-y-0 right-0">
+      <div class="h-full flex flex-col">
+        <div
+          class="p-3.5 border-b border-slate-800/90 flex items-center justify-between">
+          <span
+            class="text-xs font-semibold uppercase tracking-wider text-slate-400">Nazwy
+            osi</span>
+          <button id="btn-reset-names"
+            class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-800 text-slate-300 border border-slate-700/80 transition">Reset</button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-3.5 space-y-4">
+
+          <!-- Kolekcja 1: cykliczność -->
+          <details open
+            class="panel-section bg-slate-900/75 border border-slate-800/90 rounded-xl p-3 space-y-2.5">
+            <summary
+              class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <span>Cykliczność</span></summary>
+            <div class="text-xs text-slate-400">3 osie przez środki ścian <span
+                class="text-slate-200">hex</span></div>
+
+            <div class="space-y-1">
+              <div class="text-xs text-slate-300">Pula liter</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <input data-cycle-letter="0" aria-label="Litera 1" type="text"
+                  value="X" autocomplete="off" spellcheck="false"
+                  class="min-w-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-1.5 text-center text-sm font-mono-code text-slate-200" />
+                <input data-cycle-letter="1" aria-label="Litera 2" type="text"
+                  value="Y" autocomplete="off" spellcheck="false"
+                  class="min-w-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-1.5 text-center text-sm font-mono-code text-slate-200" />
+                <input data-cycle-letter="2" aria-label="Litera 3" type="text"
+                  value="Z" autocomplete="off" spellcheck="false"
+                  class="min-w-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-1.5 text-center text-sm font-mono-code text-slate-200" />
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="text-xs text-slate-300">Oś początkowa (tu trafia
+                pierwsza litera)</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button data-cycle-start="0"
+                  class="px-2 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">oś
+                  X</button>
+                <button data-cycle-start="1"
+                  class="px-2 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">oś
+                  Y</button>
+                <button data-cycle-start="2"
+                  class="px-2 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">oś
+                  Z</button>
+              </div>
+            </div>
+
+            <button id="btn-cycle-polarity"
+              class="w-full px-2 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">Zamień
+              bieguny + / −</button>
+
+            <div class="grid grid-cols-3 gap-1.5 text-center text-xs">
+              <div
+                class="bg-slate-950/80 border border-slate-800 rounded-md py-1">
+                <div class="text-slate-500">oś X</div>
+                <div data-cycle-result="0"
+                  class="font-mono-code text-slate-200">X</div>
+              </div>
+              <div
+                class="bg-slate-950/80 border border-slate-800 rounded-md py-1">
+                <div class="text-slate-500">oś Y</div>
+                <div data-cycle-result="1"
+                  class="font-mono-code text-slate-200">Y</div>
+              </div>
+              <div
+                class="bg-slate-950/80 border border-slate-800 rounded-md py-1">
+                <div class="text-slate-500">oś Z</div>
+                <div data-cycle-result="2"
+                  class="font-mono-code text-slate-200">Z</div>
+              </div>
+            </div>
+          </details>
+
+        </div>
+      </div>
+    </aside>
+
+  </div>
+  <script type="module" src="csysrh.mjs"></script>
+</body>
+
+</html>
