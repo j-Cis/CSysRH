@@ -416,7 +416,7 @@
                     class="text-cyan-300">tet</span> · ściany: <span
                     class="text-amber-300">oct</span>, <span
                     class="text-cyan-300">tet</span></span></span>
-              <input id="chk-diagonal-axes" type="checkbox"
+              <input id="chk-diagonal-axes" type="checkbox" checked
                 class="w-4 h-4 shrink-0 accent-sky-400 rounded" />
             </label>
             <label
@@ -685,13 +685,13 @@
               <div class="text-xs text-slate-300">Pula liter</div>
               <div class="grid grid-cols-3 gap-1.5">
                 <input data-cycle-letter="0" aria-label="Litera 1" type="text"
-                  value="X" autocomplete="off" spellcheck="false"
+                  value="x" autocomplete="off" spellcheck="false"
                   class="min-w-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-1.5 text-center text-sm font-mono-code text-slate-200" />
                 <input data-cycle-letter="1" aria-label="Litera 2" type="text"
-                  value="Y" autocomplete="off" spellcheck="false"
+                  value="y" autocomplete="off" spellcheck="false"
                   class="min-w-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-1.5 text-center text-sm font-mono-code text-slate-200" />
                 <input data-cycle-letter="2" aria-label="Litera 3" type="text"
-                  value="Z" autocomplete="off" spellcheck="false"
+                  value="z" autocomplete="off" spellcheck="false"
                   class="min-w-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-1.5 text-center text-sm font-mono-code text-slate-200" />
               </div>
             </div>
@@ -701,14 +701,11 @@
                 pierwsza litera)</div>
               <div class="grid grid-cols-3 gap-1.5">
                 <button data-cycle-start="0"
-                  class="px-2 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">oś
-                  X</button>
+                  class="px-2 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">🟥 oś x</button>
                 <button data-cycle-start="1"
-                  class="px-2 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">oś
-                  Y</button>
+                  class="px-2 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">🟩 oś y</button>
                 <button data-cycle-start="2"
-                  class="px-2 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">oś
-                  Z</button>
+                  class="px-2 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">🟦 oś z</button>
               </div>
             </div>
 
@@ -719,21 +716,61 @@
             <div class="grid grid-cols-3 gap-1.5 text-center text-xs">
               <div
                 class="bg-slate-950/80 border border-slate-800 rounded-md py-1">
-                <div class="text-slate-500">oś X</div>
+                <div class="text-slate-500">🟥 oś x</div>
                 <div data-cycle-result="0"
-                  class="font-mono-code text-slate-200">X</div>
+                  class="font-mono-code text-slate-200">x</div>
               </div>
               <div
                 class="bg-slate-950/80 border border-slate-800 rounded-md py-1">
-                <div class="text-slate-500">oś Y</div>
+                <div class="text-slate-500">🟩 oś y</div>
                 <div data-cycle-result="1"
-                  class="font-mono-code text-slate-200">Y</div>
+                  class="font-mono-code text-slate-200">y</div>
               </div>
               <div
                 class="bg-slate-950/80 border border-slate-800 rounded-md py-1">
-                <div class="text-slate-500">oś Z</div>
+                <div class="text-slate-500">🟦 oś z</div>
                 <div data-cycle-result="2"
-                  class="font-mono-code text-slate-200">Z</div>
+                  class="font-mono-code text-slate-200">z</div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Kolekcja 2: przekątne -->
+          <details open
+            class="panel-section bg-slate-900/75 border border-slate-800/90 rounded-xl p-3 space-y-2.5">
+            <summary
+              class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <span>Przekątne</span></summary>
+            <div class="text-xs text-slate-400">4 osie przez narożniki <span
+                class="text-slate-200">hex</span></div>
+
+            <div class="space-y-1">
+              <div class="text-xs text-slate-300">Pula liter</div>
+              <div class="grid grid-cols-4 gap-1.5 text-center text-xs">
+                <label class="min-w-0 space-y-1">
+                  <div>⚪</div>
+                  <input data-diagonal-letter="0" aria-label="Litera 1" type="text"
+                    value="t" autocomplete="off" spellcheck="false"
+                    class="w-full min-w-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-1.5 text-center text-sm font-mono-code text-slate-200" />
+                </label>
+                <label class="min-w-0 space-y-1">
+                  <div>🟤</div>
+                  <input data-diagonal-letter="1" aria-label="Litera 2" type="text"
+                    value="u" autocomplete="off" spellcheck="false"
+                    class="w-full min-w-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-1.5 text-center text-sm font-mono-code text-slate-200" />
+                </label>
+                <label class="min-w-0 space-y-1">
+                  <div>🟡</div>
+                  <input data-diagonal-letter="2" aria-label="Litera 3" type="text"
+                    value="v" autocomplete="off" spellcheck="false"
+                    class="w-full min-w-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-1.5 text-center text-sm font-mono-code text-slate-200" />
+                </label>
+                <label class="min-w-0 space-y-1">
+                  <div>🟣</div>
+                  <input data-diagonal-letter="3" aria-label="Litera 4" type="text"
+                    value="w" autocomplete="off" spellcheck="false"
+                    class="w-full min-w-0 bg-slate-950/80 border border-slate-800 rounded-md px-1.5 py-1.5 text-center text-sm font-mono-code text-slate-200" />
+                </label>
               </div>
             </div>
           </details>

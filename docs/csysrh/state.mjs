@@ -1,6 +1,7 @@
 // Stan strony: λ, rozsunięcie, widoczność, wybrana bryła.
 
 import { getDefaultCycle } from './data/axis-names.mjs';
+import { getDefaultDiagonal } from './data/diagonal-names.mjs';
 
 // Wszystkie interaktywne bryły: lista obiektów metadanych
 export const allPieces = [];
@@ -10,6 +11,7 @@ export const pickableMeshes = [];
 export const state = {
   lambda: 2.0,
   cycle: getDefaultCycle(), // nazwy osi kostki: pula liter, oś początkowa, biegunowość
+  diagonal: getDefaultDiagonal(), // nazwy przekątnych kostki: pula liter
   center: [0, 0, 0], // położenie środka: X, Y, Z
   angles: [0, 0, 0], // obrót w stopniach: aX, aY, aZ
   explode: 0.0, // 0.0 .. 2.5
@@ -20,7 +22,7 @@ export const state = {
   showOcq: true,
   showAxes: true,
   showCubeAxes: true,
-  showDiagonalAxes: false,
+  showDiagonalAxes: true,
   showEdgeAxes: false,
   showSharedFaceAxes: false,
   showOuterFaceAxes: false,

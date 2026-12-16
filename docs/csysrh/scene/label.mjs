@@ -27,7 +27,7 @@ export function createTextSprite(text, color = '#38bdf8', bgColor = 'rgba(15,23,
   ctx.fill();
   ctx.stroke();
 
-  ctx.font = 'bold 34px "JetBrains Mono", monospace';
+  ctx.font = 'bold 52px "JetBrains Mono", monospace';
   ctx.fillStyle = color;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';

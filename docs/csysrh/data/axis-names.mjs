@@ -10,18 +10,20 @@ export const CYCLE_AXES = [
   { axis: 2, sign: -1, dir: [0, 0, -1] }
 ];
 
-// Stan predefiniowany: pula liter, oś początkowa (0 = X, 1 = Y, 2 = Z), biegunowość (1 albo -1)
+// Kolory osi x, y, z. Należą do osi, nie do liter: zostają po każdej zmianie nazw.
+export const CYCLE_COLORS = ['🟥', '🟩', '🟦'];
+
+// Stan predefiniowany: pula liter, oś początkowa (0 = x, 1 = y, 2 = z), biegunowość (1 albo -1)
 export function getDefaultCycle() {
-  return { letters: ['X', 'Y', 'Z'], start: 0, polarity: 1 };
+  return { letters: ['x', 'y', 'z'], start: 0, polarity: 1 };
 }
 
-/** Litera osi: pierwsza z puli trafia na oś początkową, następne po kolei X -> Y -> Z -> X. */
+/** Litera osi: pierwsza z puli trafia na oś początkową, następne po kolei x -> y -> z -> x. */
 export function getCycleLetter(axis, { letters, start }) {
   return letters[(axis - start + 3) % 3].trim();
 }
 
-/** Nazwa półosi: litera i znak. Biegunowość zamienia + z - na wszystkich trzech osiach naraz. */
+/** Nazwa półosi: kolor, litera i znak. Biegunowość zamienia + z - na wszystkich trzech osiach naraz. */
 export function getCycleName({ axis, sign }, cycle) {
-  const letter = getCycleLetter(axis, cycle);
-  return letter === '' ? '' : letter + (sign * cycle.polarity > 0 ? '+' : '-');
+  return CYCLE_COLORS[axis] + getCycleLetter(axis, cycle) + (sign * cycle.polarity > 0 ? '+' : '-');
 }
