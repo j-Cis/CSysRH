@@ -3,6 +3,7 @@
 import { getDefaultCycle } from './data/axis-names.mjs';
 import { getDefaultDiagonal } from './data/diagonal-names.mjs';
 import { getDefaultEdge } from './data/edge-names.mjs';
+import { getDefaultHalf } from './data/half-names.mjs';
 
 // Wszystkie interaktywne bryły: lista obiektów metadanych
 export const allPieces = [];
@@ -14,6 +15,7 @@ export const state = {
   cycle: getDefaultCycle(), // nazwy osi kostki: pula liter, oś początkowa, biegunowość
   diagonal: getDefaultDiagonal(), // nazwy przekątnych kostki: pula liter
   edge: getDefaultEdge(), // nazwy osi przez krawędzie kostki: pula nazw
+  half: getDefaultHalf(), // nazwy osi w połowie między x, y, z a t, u, v, w: pula nazw
   center: [0, 0, 0], // położenie środka: X, Y, Z
   angles: [0, 0, 0], // obrót w stopniach: aX, aY, aZ
   explode: 0.0, // 0.0 .. 2.5
